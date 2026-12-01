@@ -383,8 +383,6 @@ footer img{height:44px}
 .cvh h2{margin:0;font:400 22px 'Archivo Black';display:flex;align-items:baseline;gap:10px}.cvh h2 small{color:var(--mute);font:700 13px Archivo}
 .cx{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--text);font-size:15px;cursor:pointer}.cx:hover{border-color:var(--ice)}
 .cvs{flex:1;overflow-y:auto;padding:18px 24px}
-.ci{display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center;padding:12px;margin-bottom:10px;border:1px solid var(--line);border-left:3px solid var(--c,var(--ice));border-radius:16px;background:var(--glass)}
-.ci img{width:76px;height:56px;object-fit:contain}.ci h4{margin:0 0 2px;font:700 14px/1.3 Archivo;overflow-wrap:anywhere}.ci small{color:var(--mute);font-size:12px}
 .qt{display:inline-flex;align-items:center;margin-top:8px;border:1px solid var(--line);border-radius:99px}.qt button{width:28px;height:28px;border:0;background:none;color:var(--text);font:800 16px Archivo;cursor:pointer}.qt span{min-width:22px;text-align:center;font:800 13px Archivo}
 .cr{align-self:stretch;display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between}.cr .pp{font:800 14px Archivo;white-space:nowrap}
 .rm{background:none;border:0;color:var(--mute);font-size:16px;cursor:pointer;padding:2px}.rm:hover{color:#ff5c7a}
@@ -441,6 +439,7 @@ footer img{height:44px}
 .cat img.ci{flex:none;width:40px;height:24px;object-fit:contain;filter:brightness(0) invert(1);opacity:.92;transition:filter .2s,opacity .2s}
 .cat:hover img.ci{opacity:1}.cat[aria-pressed=true] img.ci,.cat[aria-expanded=true] img.ci{filter:brightness(0) invert(1) drop-shadow(0 0 5px rgba(43,140,255,.9));opacity:1}
 @media(max-width:1500px){.cat img.ci{width:clamp(28px,2.4vw,40px);height:clamp(18px,1.5vw,24px)}}
+.mi img.kn{transform:rotate(var(--rot,-36deg)) scale(1.2)}
 </style>
 </head>
 <body>
@@ -636,7 +635,7 @@ let STORE={whatsapp:'5521996282524',discord:'',items:{}},hn=0;
 const storeP=fetch('data/store.json').then(r=>r.ok?r.json():null).then(j=>{if(j)STORE={...STORE,...j,items:j.items||{}}}).catch(()=>{});
 const LOAD={};
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u2605\u2122]/g,'');
-function load(f){return LOAD[f]||(LOAD[f]=fetch('data/'+f+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{a.forEach(x=>x.k=norm(x.n));return a}).catch(()=>{delete LOAD[f];return null}))}
+function load(f){return LOAD[f]||(LOAD[f]=fetch('data/'+f+'.json?v=20261201').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{a.forEach(x=>x.k=norm(x.n));return a}).catch(()=>{delete LOAD[f];return null}))}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const full=u=>u.startsWith('http')?u:IMG+u;
 const thumb=u=>{const f=full(u);return f.startsWith(IMG)&&!/\/\d+fx\d+f$|\/\d+x\d+$/.test(f)?f+'/360fx270f':f};
@@ -711,6 +710,7 @@ MPT['side:CT']='Contra-Terroristas (CT)';MPT['side:TR']='Terroristas (TR)';
 const SIDE={'side:CT':'Counter-Terrorist','side:TR':'Terrorist'};
 const mtest=it=>SIDE[state.mod]?it.t===SIDE[state.mod]:grp(it)===state.mod;
 const mlab=g=>MPT[g]||g;
+const MROT={'Shadow Daggers':-25,'M9 Bayonet':-31,'Stiletto Knife':-31,'Talon Knife':-28};
 const MENUS={faca:{c:'knife',f:'skins',n:'as facas'},rifle:{c:'rifle',f:'skins',n:'os rifles'},pistola:{c:'pistol',f:'skins',n:'as pistolas'},sniper:{c:'sniper',f:'skins',n:'os sniper rifles'},agente:{c:'agent',f:'agents',n:'os agentes'}};
 const HOVER=matchMedia('(hover:hover) and (pointer:fine)'),mm=$('mm');let openK=null,mt;
 function menuHTML(k,list){
@@ -719,7 +719,7 @@ function menuHTML(k,list){
   if(k==='agente')return `<div class="wrap mgrid two"><button type="button" class="mi" data-k="${k}" data-m="side:CT"><span>Contra-Terroristas</span></button><button type="button" class="mi" data-k="${k}" data-m="side:TR"><span>Terroristas</span></button></div>`+all;
   list.forEach(it=>{if(it.c!==M.c)return;const w=grp(it);if(!w)return;const v=(it.id||'').indexOf('vanilla')>0,o=g.get(w);if(!o||(v&&!o.v))g.set(w,{im:it.im,v})});
   const items=[...g.entries()].sort((a,b)=>mlab(a[0]).localeCompare(mlab(b[0]),'pt-BR'));
-  return `<div class="wrap mgrid">${items.map(([w,o])=>`<button type="button" class="mi" data-k="${k}" data-m="${esc(w)}">${k==='agente'||!o.im?'':`<img alt="" width="64" height="36" data-s="${esc(thumb(o.im))}">`}<span>${esc(mlab(w))}</span></button>`).join('')}</div><div class="wrap mall"><button type="button" class="mi" data-k="${k}">Ver todos ${M.n} <svg><use href="#i-r"/></svg></button></div>`;
+  return `<div class="wrap mgrid">${items.map(([w,o])=>`<button type="button" class="mi" data-k="${k}" data-m="${esc(w)}">${k==='agente'||!o.im?'':`<img alt=""${k==='faca'?` class="kn" style="--rot:${MROT[w]??-36}deg"`:''} width="64" height="36" data-s="${esc(thumb(o.im))}">`}<span>${esc(mlab(w))}</span></button>`).join('')}</div><div class="wrap mall"><button type="button" class="mi" data-k="${k}">Ver todos ${M.n} <svg><use href="#i-r"/></svg></button></div>`;
 }
 async function initMenus(){
   const[sk,ag]=await Promise.all([load('skins'),load('agents')]);
