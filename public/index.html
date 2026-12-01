@@ -285,6 +285,14 @@ body.stuck .mini{transform:translate(0,-50%);opacity:1;visibility:visible}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
 .cgrid .card{flex:none;height:330px}
 .cmore{text-align:center;margin-top:32px}
+.pager{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;margin-top:40px}
+.pager button{min-width:42px;height:42px;padding:0 14px;border-radius:12px;background:var(--glass);border:1px solid var(--line);color:var(--text);font:700 14px Archivo;cursor:pointer;transition:.2s}
+.pager button:hover:not(:disabled){border-color:var(--ice);background:rgba(43,140,255,.12)}
+.pager button[aria-current=page]{background:linear-gradient(180deg,#4aa0ff,#1c70e6);border-color:transparent;color:#fff}
+.pager button:disabled{opacity:.35;cursor:default}
+.pager .dots{color:var(--mute);padding:0 2px}
+.pinfo{display:none;width:100%;text-align:center;color:var(--mute);font-size:13px}
+@media(max-width:640px){.pager .num,.pager .dots{display:none}.pinfo{display:block;order:3}}
 .cmsg{grid-column:1/-1;color:var(--mute);padding:48px 0;text-align:center}
 @media(max-width:640px){.cgrid{grid-template-columns:repeat(2,1fr);gap:12px}.cgrid .card{height:300px}.cpg{padding-top:32px}}
 .cp{margin:56px 0 40px;border-radius:26px;padding:64px 24px;text-align:center;border:1px solid var(--line);background:radial-gradient(60% 130% at 50% 130%,rgba(43,140,255,.4),transparent 70%),linear-gradient(180deg,#0d1730,#070c18)}
@@ -390,7 +398,7 @@ footer img{height:44px}
   </div>
   <div class="cchips" id="cchips"></div>
   <div class="cgrid" id="cgrid"></div>
-  <div class="cmore"><button class="gb" id="cmore" type="button" hidden>Carregar mais</button></div>
+  <nav class="pager" id="cpager" aria-label="Paginação do catálogo"></nav>
 </div>
 </main>
 
@@ -478,7 +486,7 @@ const CMAP={high:'high',faca:'knife',luva:'glove',rifle:'rifle',pistola:'pistol'
 const FILES={knife:'skins',glove:'skins',rifle:'skins',pistol:'skins',sniper:'skins',smg:'skins',heavy:'skins',equip:'skins',agent:'agents',sticker:'stickers',pin:'pins',charm:'charms',patch:'patches'};
 const LBL={knife:'Faca',glove:'Luvas',rifle:'Rifle',pistol:'Pistola',sniper:'Sniper',smg:'SMG',heavy:'Pesada',equip:'Equipamento',agent:'Agente',sticker:'Sticker',pin:'Pin',charm:'Charm',patch:'Patch'};
 const RANK={'Contraband':9,'Extraordinary':8,'Covert':7,'Classified':6,'Restricted':5,'Mil-Spec Grade':4,'Industrial Grade':3,'Consumer Grade':2};
-const state={cat:'all',q:'',rar:'',sort:'rar',n:0,list:[]},PAGE=48;
+const state={cat:'all',q:'',rar:'',sort:'rar',page:1,list:[]},PAGE=30;
 let STORE={whatsapp:'5521996282524',discord:'',items:{}},hn=0;
 const storeP=fetch('data/store.json').then(r=>r.ok?r.json():null).then(j=>{if(j)STORE={...STORE,...j,items:j.items||{}}}).catch(()=>{});
 const LOAD={};
@@ -513,21 +521,29 @@ function buildRar(all){const set=[...new Set(all.map(x=>x.r))].filter(Boolean).s
 let tok=0;
 async function apply(){
   const my=++tok;syncCats();
-  $('cgrid').innerHTML='<p class="cmsg">Carregando catálogo…</p>';$('cmore').hidden=true;
+  $('cgrid').innerHTML='<p class="cmsg">Carregando catálogo…</p>';$('cpager').innerHTML='';
   await storeP;const res=await Promise.all(filesFor().map(load));if(my!==tok)return;
   if(res.every(r=>!r)){$('cgrid').innerHTML='<p class="cmsg">Não foi possível carregar o catálogo. Atualize a página e tente de novo.</p>';$('ccount').textContent='';return}
   const all=res.flat().filter(Boolean);buildRar(all);
   const toks=norm(state.q).split(/\s+/).filter(Boolean),P=it=>(STORE.items[it.n]||{}).price,rk=it=>RANK[it.r]||0;
   const S={rar:(x,y)=>(!!P(y)-!!P(x))||rk(y)-rk(x)||x.n.localeCompare(y.n),az:(x,y)=>x.n.localeCompare(y.n),lo:(x,y)=>(P(x)||1e12)-(P(y)||1e12),hi:(x,y)=>(P(y)||-1)-(P(x)||-1)};
   const a=all.filter(it=>inCat(it)&&(!state.rar||it.r===state.rar)&&toks.every(t=>it.k.includes(t))).sort(S[state.sort]);
-  state.list=a;state.n=0;$('cgrid').innerHTML='';
+  state.list=a;state.page=1;$('cgrid').innerHTML='';
   $('ccount').innerHTML=`<b>${a.length.toLocaleString('pt-BR')}</b> ${a.length===1?'item':'itens'}`;
   if(!a.length){$('cgrid').innerHTML='<p class="cmsg">Nenhum item encontrado. Tente outro nome ou categoria, ou chame a gente no WhatsApp que a gente encomenda.</p>';return}
-  more();fill();
+  renderPage(false);
 }
-function more(){const b=state.list.slice(state.n,state.n+PAGE);$('cgrid').insertAdjacentHTML('beforeend',b.map(card).join(''));state.n+=b.length;$('cmore').hidden=state.n>=state.list.length}
-function fill(){if(location.hash!=='#catalogo'||$('cmore').hidden)return;if($('cmore').getBoundingClientRect().top<innerHeight+700){more();requestAnimationFrame(fill)}}
-addEventListener('scroll',fill,{passive:true});
+function renderPage(scroll){
+  const L=state.list.length,T=Math.max(1,Math.ceil(L/PAGE)),p=state.page=Math.min(Math.max(1,state.page),T),s=(p-1)*PAGE,e=Math.min(s+PAGE,L),f=n=>n.toLocaleString('pt-BR');
+  $('cgrid').innerHTML=state.list.slice(s,e).map(card).join('');
+  $('ccount').innerHTML=`Mostrando <b>${f(s+1)}\u2013${f(e)}</b> de <b>${f(L)}</b> itens`;
+  const nums=[...new Set([1,T,p-1,p,p+1])].filter(n=>n>=1&&n<=T).sort((a,b)=>a-b);
+  let h=`<button type="button" data-p="${p-1}"${p<2?' disabled':''} aria-label="Página anterior">\u2039 Anterior</button>`,prev=0;
+  nums.forEach(n=>{if(n-prev>1)h+='<span class="dots">\u2026</span>';h+=`<button type="button" class="num" data-p="${n}"${n===p?' aria-current="page"':''}>${n}</button>`;prev=n});
+  h+=`<button type="button" data-p="${p+1}"${p>=T?' disabled':''} aria-label="Próxima página">Próxima \u203a</button><span class="pinfo">Página ${p} de ${T}</span>`;
+  $('cpager').innerHTML=T>1?h:'';
+  if(scroll)$('cchips').scrollIntoView({behavior:'smooth',block:'start'});
+}
 function chips(){$('cchips').innerHTML=CATS.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${state.cat===k}">${l}</button>`).join('')}
 function syncCats(){const on=location.hash==='#catalogo';document.querySelectorAll('.cat').forEach(c=>c.setAttribute('aria-pressed',on&&CMAP[c.dataset.c]===state.cat))}
 function openCat(){$('cq').value=$('q').value=state.q;$('csort').value=state.sort;chips();apply()}
@@ -535,7 +551,7 @@ function goCat(cat,q){if(cat)state.cat=cat;if(q!=null)state.q=q;state.rar='';$('
 $('cchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.cat=b.dataset.k;state.rar='';chips();apply()});
 $('crar').onchange=e=>{state.rar=e.target.value;apply()};
 $('csort').onchange=e=>{state.sort=e.target.value;apply()};
-$('cmore').onclick=more;
+$('cpager').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b||b.disabled)return;state.page=+b.dataset.p;renderPage(true)});
 let dt;const live=v=>{clearTimeout(dt);dt=setTimeout(()=>{state.q=v.trim();apply()},180)};
 $('cq').addEventListener('input',e=>{$('q').value=e.target.value;live(e.target.value)});
 $('q').addEventListener('input',e=>{if(location.hash==='#catalogo'){$('cq').value=e.target.value;live(e.target.value)}});
