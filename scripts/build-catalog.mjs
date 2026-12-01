@@ -35,9 +35,18 @@ function skinCat(s) {
   }
 }
 
+// Desgastes possíveis de cada skin (máscara de bits), calculados pelo intervalo de float: 1=FN 2=MW 4=FT 8=WW 16=BS
+const WEAR = [[1, 0, 0.07], [2, 0.07, 0.15], [4, 0.15, 0.38], [8, 0.38, 0.45], [16, 0.45, 1.0001]];
+const wearMask = (lo, hi) => {
+  if (lo == null || hi == null) return 0;
+  let m = 0;
+  for (const [b, l, h] of WEAR) if (lo < h && hi > l) m |= b;
+  return m;
+};
+
 const byName = (a, b) => a.n.localeCompare(b.n);
 const jobs = {
-  skins: async () => (await get('skins')).map((s) => ({ ...base(s, skinCat(s)), w: s.weapon?.name || '', st: s.stattrak ? 1 : 0, sv: s.souvenir ? 1 : 0 })),
+  skins: async () => (await get('skins')).map((s) => ({ ...base(s, skinCat(s)), w: s.weapon?.name || '', st: s.stattrak ? 1 : 0, sv: s.souvenir ? 1 : 0, ...(wearMask(s.min_float, s.max_float) ? { wr: wearMask(s.min_float, s.max_float) } : {}) })),
   agents: async () => (await get('agents')).map((a) => ({ ...base(a, 'agent'), t: a.team?.name || '' })),
   stickers: async () => (await get('stickers')).map((s) => base(s, 'sticker')),
   charms: async () => (await get('keychains')).map((s) => base(s, 'charm')),
