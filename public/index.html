@@ -138,7 +138,7 @@ h2.t{font:700 26px/1.2 Archivo;margin:0;letter-spacing:-.01em}
 .dg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:64px;align-items:start;padding-top:64px;padding-bottom:72px}
 .dl{position:sticky;top:calc(96px + env(safe-area-inset-top,0px))}
 .dl .back{margin-bottom:28px}
-.dl h1{font:400 clamp(36px,4.4vw,64px)/1.02 'Archivo Black';letter-spacing:-.025em;margin:0 0 20px;background:linear-gradient(180deg,#fff,#a9cdf5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dl h1{font:400 clamp(36px,4.4vw,64px)/1.15 'Archivo Black';letter-spacing:-.025em;margin:0 0 20px;background:linear-gradient(180deg,#fff,#a9cdf5);-webkit-background-clip:text;background-clip:text;color:transparent}
 .dl p{color:var(--mute);font-size:17px;max-width:40ch;margin:0 0 26px}
 .rate i{width:8px;height:8px;border-radius:50%;background:#22d39a;box-shadow:0 0 10px #22d39a}
 .dbtn{display:flex;flex-direction:column;gap:12px;margin-top:30px;max-width:300px}.dbtn .cbtn{justify-content:center}
@@ -179,7 +179,7 @@ h2.t{font:700 26px/1.2 Archivo;margin:0;letter-spacing:-.01em}
 @media(max-width:760px){.ft .wrap{grid-template-columns:1fr}.fbar{padding-bottom:120px}}
 .how2{padding:48px 0 64px;background:radial-gradient(45% 40% at 50% 0%,rgba(43,140,255,.25),transparent 70%)}
 .hh{text-align:center;margin-bottom:56px}
-.hh h1{font:400 clamp(40px,6vw,76px)/1 'Archivo Black';letter-spacing:-.025em;margin:0 0 16px;background:linear-gradient(180deg,#fff,#a9cdf5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hh h1{font:400 clamp(40px,6vw,76px)/1.15 'Archivo Black';letter-spacing:-.025em;margin:0 0 16px;background:linear-gradient(180deg,#fff,#a9cdf5);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hh .tl{font:700 clamp(18px,2.2vw,26px)/1.3 Archivo;color:var(--frost);margin:0 0 8px}
 .hh p{color:var(--mute);max-width:52ch;margin:0 auto}.hh .tl{max-width:none}
 .cols2{display:grid;grid-template-columns:1fr 1fr;gap:28px}
@@ -267,7 +267,7 @@ body.stuck .mini{transform:translate(0,-50%);opacity:1;visibility:visible}
 .add svg{width:20px;height:20px}
 .cpg{padding:48px 0 64px;background:radial-gradient(45% 35% at 50% 0%,rgba(43,140,255,.22),transparent 70%)}
 .ch2{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
-.ch2 h1{font:400 clamp(34px,5vw,60px)/1 'Archivo Black';letter-spacing:-.025em;margin:0 0 10px;background:linear-gradient(180deg,#fff,#a9cdf5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ch2 h1{font:400 clamp(34px,5vw,60px)/1.18 'Archivo Black';letter-spacing:-.025em;margin:0 0 10px;background:linear-gradient(180deg,#fff,#a9cdf5);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ch2 p{margin:0;color:var(--mute);max-width:54ch}
 .cnt{color:var(--mute);font-size:14px}.cnt b{color:var(--text)}
 .ctl{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
@@ -275,7 +275,7 @@ body.stuck .mini{transform:translate(0,-50%);opacity:1;visibility:visible}
 .cs:focus-within{border-color:var(--ice);box-shadow:0 0 0 4px rgba(43,140,255,.15)}
 .cs svg{width:18px;height:18px;color:var(--mute);flex:none}
 .cs input{flex:1;min-width:0;background:none;border:0;color:var(--text);font:inherit;padding:13px 0}.cs input:focus{outline:none}
-.ctl select{background:var(--glass);border:1px solid var(--line);border-radius:99px;color:var(--text);font:600 14px Archivo;padding:0 18px;height:48px;cursor:pointer}
+.ctl select{max-width:100%;background:var(--glass);border:1px solid var(--line);border-radius:99px;color:var(--text);font:600 14px Archivo;padding:0 18px;height:48px;cursor:pointer}
 .ctl select option{background:#0b1222}
 .cchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 18px}
 .cchips::-webkit-scrollbar{display:none}
@@ -393,6 +393,7 @@ footer img{height:44px}
   </div>
   <div class="ctl">
     <label class="cs"><svg><use href="#i-search"/></svg><input id="cq" type="search" placeholder="Buscar por nome ou arma. Ex.: ak redline" aria-label="Buscar no catálogo"></label>
+    <select id="cmod" aria-label="Modelo" hidden><option value="">Todos os modelos</option></select>
     <select id="crar" aria-label="Raridade"><option value="">Todas as raridades</option></select>
     <select id="csort" aria-label="Ordenar"><option value="rar">Em estoque e maior raridade</option><option value="az">Nome (A a Z)</option><option value="lo">Menor preço</option><option value="hi">Maior preço</option></select>
   </div>
@@ -486,7 +487,7 @@ const CMAP={high:'high',faca:'knife',luva:'glove',rifle:'rifle',pistola:'pistol'
 const FILES={knife:'skins',glove:'skins',rifle:'skins',pistol:'skins',sniper:'skins',smg:'skins',heavy:'skins',equip:'skins',agent:'agents',sticker:'stickers',pin:'pins',charm:'charms',patch:'patches'};
 const LBL={knife:'Faca',glove:'Luvas',rifle:'Rifle',pistol:'Pistola',sniper:'Sniper',smg:'SMG',heavy:'Pesada',equip:'Equipamento',agent:'Agente',sticker:'Sticker',pin:'Pin',charm:'Charm',patch:'Patch'};
 const RANK={'Contraband':9,'Extraordinary':8,'Covert':7,'Classified':6,'Restricted':5,'Mil-Spec Grade':4,'Industrial Grade':3,'Consumer Grade':2};
-const state={cat:'all',q:'',rar:'',sort:'rar',page:1,list:[]},PAGE=30;
+const state={cat:'all',q:'',rar:'',sort:'rar',mod:'',page:1,list:[]},PAGE=15;
 let STORE={whatsapp:'5521996282524',discord:'',items:{}},hn=0;
 const storeP=fetch('data/store.json').then(r=>r.ok?r.json():null).then(j=>{if(j)STORE={...STORE,...j,items:j.items||{}}}).catch(()=>{});
 const LOAD={};
@@ -496,6 +497,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const full=u=>u.startsWith('http')?u:IMG+u;
 const thumb=u=>{const f=full(u);return f.startsWith(IMG)&&!/\/\d+fx\d+f$|\/\d+x\d+$/.test(f)?f+'/360fx270f':f};
 const nm=it=>{const p=it.n.split(' | ');if(p.length<2)return[LBL[it.c]||'',it.n];return it.c==='agent'?[p[p.length-1],p.slice(0,-1).join(' | ')]:[p[0].replace('\u2605 ',''),p.slice(1).join(' | ')]};
+const grp=it=>it.c==='agent'?it.n.split(' | ').pop():(it.w||'');
 const isHigh=it=>it.c==='knife'||it.c==='glove'||it.r==='Contraband';
 const card=it=>{
   const st=STORE.items[it.n]||{},pr=st.price,old=st.old,[a,b]=nm(it),off=pr&&old&&old>pr?Math.round((1-pr/old)*100):0;
@@ -518,16 +520,18 @@ async function initHome(){
 function filesFor(){const c=state.cat;if(FILES[c])return[FILES[c]];if(c==='high')return['skins'];const f=['skins','agents','pins','charms','patches'];if(state.q||(c==='stock'&&Object.keys(STORE.items).some(n=>n.startsWith('Sticker |'))))f.push('stickers');return f}
 const inCat=it=>state.cat==='all'||(state.cat==='high'?isHigh(it):state.cat==='stock'?!!STORE.items[it.n]:it.c===state.cat);
 function buildRar(all){const set=[...new Set(all.map(x=>x.r))].filter(Boolean).sort((a,b)=>(RANK[b]||0)-(RANK[a]||0)||a.localeCompare(b)),cur=state.rar;if(cur&&!set.includes(cur))state.rar='';$('crar').innerHTML='<option value="">Todas as raridades</option>'+set.map(r=>`<option${r===state.rar?' selected':''}>${esc(r)}</option>`).join('')}
+function buildMod(list){const m=new Map();list.forEach(it=>{const g=grp(it);if(g)m.set(g,(m.get(g)||0)+1)});const gs=[...m.keys()].sort((a,b)=>a.localeCompare(b));if(state.mod&&!m.has(state.mod))state.mod='';$('cmod').hidden=gs.length<2;$('cmod').innerHTML='<option value="">Todos os modelos</option>'+gs.map(g=>`<option value="${esc(g)}"${g===state.mod?' selected':''}>${esc(g)} (${m.get(g)})</option>`).join('')}
 let tok=0;
 async function apply(){
   const my=++tok;syncCats();
   $('cgrid').innerHTML='<p class="cmsg">Carregando catálogo…</p>';$('cpager').innerHTML='';
   await storeP;const res=await Promise.all(filesFor().map(load));if(my!==tok)return;
   if(res.every(r=>!r)){$('cgrid').innerHTML='<p class="cmsg">Não foi possível carregar o catálogo. Atualize a página e tente de novo.</p>';$('ccount').textContent='';return}
-  const all=res.flat().filter(Boolean);buildRar(all);
+  const all=res.flat().filter(Boolean),inC=all.filter(inCat);buildRar(inC);
   const toks=norm(state.q).split(/\s+/).filter(Boolean),P=it=>(STORE.items[it.n]||{}).price,rk=it=>RANK[it.r]||0;
   const S={rar:(x,y)=>(!!P(y)-!!P(x))||rk(y)-rk(x)||x.n.localeCompare(y.n),az:(x,y)=>x.n.localeCompare(y.n),lo:(x,y)=>(P(x)||1e12)-(P(y)||1e12),hi:(x,y)=>(P(y)||-1)-(P(x)||-1)};
-  const a=all.filter(it=>inCat(it)&&(!state.rar||it.r===state.rar)&&toks.every(t=>it.k.includes(t))).sort(S[state.sort]);
+  const base=inC.filter(it=>(!state.rar||it.r===state.rar)&&toks.every(t=>it.k.includes(t)));buildMod(base);
+  const a=base.filter(it=>!state.mod||grp(it)===state.mod).sort(S[state.sort]);
   state.list=a;state.page=1;$('cgrid').innerHTML='';
   $('ccount').innerHTML=`<b>${a.length.toLocaleString('pt-BR')}</b> ${a.length===1?'item':'itens'}`;
   if(!a.length){$('cgrid').innerHTML='<p class="cmsg">Nenhum item encontrado. Tente outro nome ou categoria, ou chame a gente no WhatsApp que a gente encomenda.</p>';return}
@@ -547,8 +551,9 @@ function renderPage(scroll){
 function chips(){$('cchips').innerHTML=CATS.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${state.cat===k}">${l}</button>`).join('')}
 function syncCats(){const on=location.hash==='#catalogo';document.querySelectorAll('.cat').forEach(c=>c.setAttribute('aria-pressed',on&&CMAP[c.dataset.c]===state.cat))}
 function openCat(){$('cq').value=$('q').value=state.q;$('csort').value=state.sort;chips();apply()}
-function goCat(cat,q){if(cat)state.cat=cat;if(q!=null)state.q=q;state.rar='';$('q').value=$('cq').value=state.q;if(location.hash==='#catalogo'){chips();apply()}else location.hash='#catalogo'}
-$('cchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.cat=b.dataset.k;state.rar='';chips();apply()});
+function goCat(cat,q){if(cat)state.cat=cat;if(q!=null)state.q=q;state.rar='';state.mod='';$('q').value=$('cq').value=state.q;if(location.hash==='#catalogo'){chips();apply()}else location.hash='#catalogo'}
+$('cchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.cat=b.dataset.k;state.rar='';state.mod='';chips();apply()});
+$('cmod').onchange=e=>{state.mod=e.target.value;apply()};
 $('crar').onchange=e=>{state.rar=e.target.value;apply()};
 $('csort').onchange=e=>{state.sort=e.target.value;apply()};
 $('cpager').addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!b||b.disabled)return;state.page=+b.dataset.p;renderPage(true)});
