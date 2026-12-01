@@ -438,6 +438,9 @@ footer img{height:44px}
 .wo input:checked+i{background:var(--grad);border-color:transparent}.wo input:checked+i::after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) translate(-1px,-1px)}
 .wo input:focus-visible+i{box-shadow:0 0 0 3px rgba(43,140,255,.3)}.wo.z{opacity:.4;cursor:default}
 @media(max-width:980px){.cbody{grid-template-columns:minmax(0,1fr)}.wf{position:static}#wfl{display:flex;flex-wrap:wrap;gap:8px}.wo{border:1px solid var(--line);border-radius:99px;padding:8px 14px;gap:8px}}
+.cat img.ci{flex:none;width:40px;height:24px;object-fit:contain;filter:brightness(0) invert(1);opacity:.92;transition:filter .2s,opacity .2s}
+.cat:hover img.ci{opacity:1}.cat[aria-pressed=true] img.ci,.cat[aria-expanded=true] img.ci{filter:brightness(0) invert(1) drop-shadow(0 0 5px rgba(43,140,255,.9));opacity:1}
+@media(max-width:1500px){.cat img.ci{width:clamp(28px,2.4vw,40px);height:clamp(18px,1.5vw,24px)}}
 </style>
 </head>
 <body>
@@ -721,7 +724,16 @@ function menuHTML(k,list){
 async function initMenus(){
   const[sk,ag]=await Promise.all([load('skins'),load('agents')]);
   mm.innerHTML=Object.keys(MENUS).map(k=>{const L=MENUS[k].f==='agents'?ag:sk;return L?`<div class="mp" data-k="${k}">${menuHTML(k,L)}</div>`:''}).join('');
-  syncMenu();
+  syncMenu();navIcons(sk);
+}
+function navIcons(sk){
+  const W={faca:x=>x.c==='knife'&&x.n==='\u2605 Karambit',luva:x=>x.c==='glove'&&x.w==='Sport Gloves',rifle:x=>x.c==='rifle'&&x.w==='AK-47',pistola:x=>x.c==='pistol'&&x.w==='Desert Eagle',sniper:x=>x.c==='sniper'&&x.w==='AWP'},C={faca:'knife',luva:'glove',rifle:'rifle',pistola:'pistol',sniper:'sniper'};
+  Object.keys(W).forEach(k=>{
+    const it=sk.find(W[k])||sk.find(x=>x.c===C[k]&&x.im),b=document.querySelector('.cat[data-c="'+k+'"]'),v=b&&b.querySelector(':scope>svg');
+    if(!it||!v)return;
+    const i=new Image();i.className='ci';i.alt='';i.decoding='async';
+    i.onload=()=>v.replaceWith(i);i.src=thumb(it.im);
+  });
 }
 function syncMenu(){const on=location.hash==='#catalogo';mm.querySelectorAll('.mi[data-m]').forEach(b=>{const cur=on&&state.mod===b.dataset.m&&MENUS[b.dataset.k].c===state.cat;if(cur)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')})}
 function openMenu(k){const p=mm.querySelector('.mp[data-k="'+k+'"]');if(!p)return;clearTimeout(mt);openK=k;mm.querySelectorAll('.mp').forEach(x=>x.classList.toggle('on',x===p));p.querySelectorAll('img[data-s]').forEach(i=>{i.src=i.dataset.s;i.removeAttribute('data-s')});mm.classList.add('on');document.querySelectorAll('.cat[aria-expanded]').forEach(c=>c.setAttribute('aria-expanded',c.dataset.c===k))}
