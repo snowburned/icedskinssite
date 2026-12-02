@@ -75,7 +75,7 @@ h2.t{font:700 26px/1.2 Archivo;margin:0;letter-spacing:-.01em}
 .car{position:relative}
 .rail{--e:28px;display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 calc(var(--e)*-1);padding:6px var(--e) 18px;scroll-padding:0 var(--e);-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--e),#000 calc(100% - var(--e)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--e),#000 calc(100% - var(--e)),transparent)}
 .rail::-webkit-scrollbar{display:none}
-.card{position:relative;flex:0 0 274px;scroll-snap-align:start;height:330px;border-radius:16px;border:1px solid var(--line);background:radial-gradient(80% 45% at 50% 100%,var(--c),transparent 80%),linear-gradient(180deg,#0c1a32,#070d19);display:flex;flex-direction:column;overflow:hidden;transition:.25s}
+.card{position:relative;flex:0 0 274px;scroll-snap-align:start;height:330px;border-radius:16px;border:1px solid var(--line);background:radial-gradient(80% 45% at 50% 100%,var(--c),transparent 80%),linear-gradient(180deg,#0c1a32,#070d19);display:flex;flex-direction:column;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
 .card:hover{transform:translateY(-4px);border-color:rgba(120,188,255,.6);box-shadow:0 20px 44px -14px var(--c)}
 .off{position:absolute;top:14px;left:14px;z-index:2;background:rgba(7,11,20,.75);border:1px solid var(--line);backdrop-filter:blur(6px);color:var(--frost);font:800 12px Archivo;border-radius:99px;padding:3px 12px}
 .fav{position:absolute;top:10px;right:10px;z-index:2;width:34px;height:34px;display:grid;place-items:center;background:none;border:0;border-radius:50%;cursor:pointer;color:var(--mute)}
@@ -440,6 +440,14 @@ footer img{height:44px}
 .cat:hover img.ci{opacity:1}.cat[aria-pressed=true] img.ci,.cat[aria-expanded=true] img.ci{filter:brightness(0) invert(1) drop-shadow(0 0 5px rgba(43,140,255,.9));opacity:1}
 @media(max-width:1500px){.cat img.ci{width:clamp(28px,2.4vw,40px);height:clamp(18px,1.5vw,24px)}}
 .mi img.kn{transform:rotate(var(--rot,-36deg)) scale(1.2)}
+.cgrid .card{content-visibility:auto;contain-intrinsic-size:auto 330px}
+.card .img img{opacity:0;transition:opacity .35s}.card .img img.ld{opacity:1}
+.sk{height:330px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(110deg,rgba(255,255,255,.02) 30%,rgba(255,255,255,.07) 50%,rgba(255,255,255,.02) 70%) 0 0/220% 100%,#0a1424;animation:shm 1.3s linear infinite}
+@keyframes shm{to{background-position:-220% 0}}
+.cbody{min-height:calc(100vh - 140px)}
+.wf{top:calc(var(--hh,64px) + 18px);max-height:calc(100vh - var(--hh,64px) - 36px);overflow:auto;align-self:start}
+@media(max-width:980px){.wf{top:auto;max-height:none;overflow:visible}}
+@media(max-width:640px){.cgrid .card{contain-intrinsic-size:auto 300px}.sk{height:300px}}
 </style>
 </head>
 <body>
@@ -633,20 +641,20 @@ const RANK={'Contraband':9,'Extraordinary':8,'Covert':7,'Classified':6,'Restrict
 const state={cat:'all',q:'',rar:'',sort:'rar',mod:'',wear:0,page:1,list:[]},PAGE=15;
 let STORE={whatsapp:'5521996282524',discord:'',items:{}},hn=0;
 const storeP=fetch('data/store.json').then(r=>r.ok?r.json():null).then(j=>{if(j)STORE={...STORE,...j,items:j.items||{}}}).catch(()=>{});
-const LOAD={};
+const LOAD={},DONE=new Set(),CMP=new Intl.Collator('pt-BR').compare;
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u2605\u2122]/g,'');
-function load(f){return LOAD[f]||(LOAD[f]=fetch('data/'+f+'.json?v=20261201').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{a.forEach(x=>x.k=norm(x.n));return a}).catch(()=>{delete LOAD[f];return null}))}
+function load(f){return LOAD[f]||(LOAD[f]=fetch('data/'+f+'.json?v=20261201').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{a.forEach(x=>x.k=norm(x.n));DONE.add(f);return a}).catch(()=>{delete LOAD[f];return null}))}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const full=u=>u.startsWith('http')?u:IMG+u;
 const thumb=u=>{const f=full(u);return f.startsWith(IMG)&&!/\/\d+fx\d+f$|\/\d+x\d+$/.test(f)?f+'/360fx270f':f};
 const nm=it=>{const p=it.n.split(' | ');if(p.length<2)return[LBL[it.c]||'',it.n];return it.c==='agent'?[p[p.length-1],p.slice(0,-1).join(' | ')]:[p[0].replace('\u2605 ',''),p.slice(1).join(' | ')]};
 const grp=it=>it.c==='agent'?it.n.split(' | ').pop():(it.w||'');
 const isHigh=it=>it.c==='knife'||it.c==='glove'||it.r==='Contraband';
-const card=it=>{const qv=CARDQ;
+const card=(it,ix)=>{const qv=CARDQ;
   const st=STORE.items[it.n]||{},pr=st.price,old=st.old,[a,b]=nm(it),off=pr&&old&&old>pr?Math.round((1-pr/old)*100):0;
   CARDS.set(it.n,it);
   const rc=it.rc||'#2b8cff';
-  return `<article class="card" style="--c:${esc(rc)}">${off?`<span class="off">-${off}%</span>`:`<span class="off"><i style="background:${esc(rc)}"></i>${esc(it.r||LBL[it.c]||'')}</span>`}<button class="fav" type="button" aria-pressed="false" aria-label="Favoritar"><svg><use href="#i-heart"/></svg></button><div class="img"><img src="${esc(thumb(it.im))}" data-o="${esc(full(it.im))}" alt="${esc(it.n)}" loading="lazy" decoding="async"></div><div class="inf"><small>${esc(a)}</small><h3>${esc(b)}</h3><div class="pr"><span>${qv?`<b class="q">Quantidade: ${qv}</b>`:pr?`<b>${brl(pr)}</b>${old?`<s>${brl(old)}</s>`:''}`:'<b class="q">Consultar preço</b>'}</span><button type="button" class="add${inCart(it.n)?' in':''}" data-add="${esc(it.n)}" aria-label="Adicionar ou remover do carrinho" title="Adicionar ao carrinho"><svg class="adc"><use href="#i-cart"/></svg><svg class="adk" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div></div></article>`};
+  return `<article class="card" style="--c:${esc(rc)}">${off?`<span class="off">-${off}%</span>`:`<span class="off"><i style="background:${esc(rc)}"></i>${esc(it.r||LBL[it.c]||'')}</span>`}<button class="fav" type="button" aria-pressed="false" aria-label="Favoritar"><svg><use href="#i-heart"/></svg></button><div class="img"><img src="${esc(thumb(it.im))}" data-o="${esc(full(it.im))}" alt="${esc(it.n)}" loading="${ix<4?'eager':'lazy'}"${ix<4?' fetchpriority="high"':''} decoding="async" onload="this.classList.add('ld')"></div><div class="inf"><small>${esc(a)}</small><h3>${esc(b)}</h3><div class="pr"><span>${qv?`<b class="q">Quantidade: ${qv}</b>`:pr?`<b>${brl(pr)}</b>${old?`<s>${brl(old)}</s>`:''}`:'<b class="q">Consultar preço</b>'}</span><button type="button" class="add${inCart(it.n)?' in':''}" data-add="${esc(it.n)}" aria-label="Adicionar ou remover do carrinho" title="Adicionar ao carrinho"><svg class="adc"><use href="#i-cart"/></svg><svg class="adk" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div></div></article>`};
 document.addEventListener('error',e=>{const i=e.target;if(i.tagName==='IMG'&&i.dataset.o&&i.src!==i.dataset.o)i.src=i.dataset.o},true);
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function pick(arr,n,seed){const r=rng(seed),a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,n)}
@@ -667,12 +675,12 @@ function buildMod(list){if(state.mod&&!list.some(mtest))state.mod='';$('mflt').h
 let tok=0;
 async function apply(){
   const my=++tok;syncCats();
-  $('cgrid').innerHTML='<p class="cmsg">Carregando catálogo…</p>';$('cpager').innerHTML='';
+  if(filesFor().some(f=>!DONE.has(f))){$('cgrid').innerHTML='<div class="sk"></div>'.repeat(10);$('cpager').innerHTML=''}
   await storeP;const res=await Promise.all(filesFor().map(load));if(my!==tok)return;
   if(res.every(r=>!r)){$('cgrid').innerHTML='<p class="cmsg">Não foi possível carregar o catálogo. Atualize a página e tente de novo.</p>';$('ccount').textContent='';return}
   const all=res.flat().filter(Boolean),inC=all.filter(inCat);buildRar(inC);
   const toks=norm(state.q).split(/\s+/).filter(Boolean),P=it=>(STORE.items[it.n]||{}).price,rk=it=>RANK[it.r]||0;
-  const S={rar:(x,y)=>(!!P(y)-!!P(x))||rk(y)-rk(x)||x.n.localeCompare(y.n),az:(x,y)=>x.n.localeCompare(y.n),lo:(x,y)=>(P(x)||1e12)-(P(y)||1e12),hi:(x,y)=>(P(y)||-1)-(P(x)||-1)};
+  const S={rar:(x,y)=>(!!P(y)-!!P(x))||rk(y)-rk(x)||CMP(x.n,y.n),az:(x,y)=>CMP(x.n,y.n),lo:(x,y)=>(P(x)||1e12)-(P(y)||1e12),hi:(x,y)=>(P(y)||-1)-(P(x)||-1)};
   const base=inC.filter(it=>(!state.rar||it.r===state.rar)&&toks.every(t=>it.k.includes(t)));buildMod(base);
   const bm=base.filter(it=>!state.mod||mtest(it));buildWear(bm);const a=bm.filter(it=>!state.wear||(it.wr&state.wear)).sort(S[state.sort]);
   state.list=a;state.page=1;$('cgrid').innerHTML='';
@@ -893,7 +901,7 @@ document.querySelectorAll('.tb').forEach(b=>b.onclick=()=>{document.querySelecto
 const dd=document.querySelector('.dd2'),ddb=dd.querySelector('.ddb');ddb.onclick=e=>{e.stopPropagation();ddb.setAttribute('aria-expanded',dd.classList.toggle('open'))};document.addEventListener('click',()=>{dd.classList.remove('open');ddb.setAttribute('aria-expanded','false')});addEventListener('keydown',e=>{if(e.key==='Escape'){dd.classList.remove('open');ddb.setAttribute('aria-expanded','false')}});
 const hd=document.querySelector('header'),r1=document.querySelector('.row1');document.getElementById('mini').src=r1.querySelector('img').src;
 let R=84;const fc=document.querySelector('.cat'),mn=document.querySelector('.mini');function placeMini(){const l=fc.getBoundingClientRect().left-84;mn.style.left=Math.max(l,0)+'px';mn.style.display=l<8?'none':''}
-function setR(){R=r1.offsetHeight;hd.style.setProperty('--r1',R+'px');placeMini()}
+function setR(){R=r1.offsetHeight;hd.style.setProperty('--r1',R+'px');document.documentElement.style.setProperty('--hh',Math.max(0,hd.offsetHeight-R)+'px');placeMini()}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placeMini);
 function onScroll(){document.body.classList.toggle('stuck',scrollY>=R-1)}
 setR();onScroll();addEventListener('resize',()=>{setR();onScroll()});addEventListener('scroll',onScroll,{passive:true});
