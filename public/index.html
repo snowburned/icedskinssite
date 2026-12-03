@@ -550,6 +550,7 @@ details.fx>summary{padding:15px 4px}
     <div><h1>Catálogo completo</h1><p>Não achou no estoque? A gente encomenda qualquer item do jogo pra você.</p></div>
     <div class="cnt" id="ccount"></div>
   </div>
+  <div class="cchips" id="cchips"></div>
   <div class="cbody" id="cbody">
     <aside class="wf" id="wf"><div class="wfh"><h3>Filtros</h3><button type="button" class="wft" id="wft" aria-expanded="false">Mostrar</button></div><div id="wfs"></div><button type="button" class="wclr2" id="wclr" disabled><span>✕</span>Limpar filtros</button></aside>
     <div class="cmain">
@@ -708,7 +709,6 @@ function buildFilters(inC,base0){
   const cnt=(k,key)=>{const m=new Map();base0.forEach(it=>{if(!pass(it,k))return;const v=key(it);if(v)m.set(v,(m.get(v)||0)+1)});return m};
   const chk=(k,v,lab,n,on,dot)=>{const off=!n&&!on;return `<label class="wo${off?' z':''}"><input type="checkbox" data-f="${k}" data-v="${esc(String(v))}"${on?' checked':''}${off?' disabled':''}><i></i><span>${dot||''}${esc(lab)}</span><em>(${f(n)})</em></label>`};
   const out=[],add=(k,t,body,n)=>{if(body)out.push(`<details class="fx" data-k="${k}"${OPEN.has(k)?' open':''}><summary>${t}${n?`<b class="fc">${n}</b>`:''}</summary><div class="fb2" data-k="${k}">${body}</div></details>`)};
-  add('cat','Categoria',CATS.map(([k,l])=>`<label class="wo"><input type="radio" name="fcat" data-f="cat" data-v="${k}"${state.cat===k?' checked':''}><i></i><span>${l}</span></label>`).join(''),0);
   const rs=[...new Set(inC.map(it=>it.r))].filter(Boolean).sort((a,b)=>(RANK[b]||0)-(RANK[a]||0)||a.localeCompare(b));
   if(rs.length>1){const m=cnt('rar',it=>it.r);add('rar','Raridade',rs.map(r=>chk('rar',r,r,m.get(r)||0,state.rr.includes(r),RCOL[r]?`<u style="background:${RCOL[r]};color:${RCOL[r]}"></u>`:'')).join(''),state.rr.length)}
   if(inC.some(it=>it.wr)){const c=WEARS.map(([b])=>base0.reduce((n,it)=>n+(pass(it,'wear')&&(it.wr&b)?1:0),0));add('wear','Desgaste',WEARS.map(([b,l],i)=>chk('wear',b,l,c[i],!!(state.wear&b))).join(''),WEARS.filter(([b])=>state.wear&b).length)}
@@ -772,7 +772,8 @@ function renderPage(scroll){
   $('cpager').innerHTML=T>1?h:'';
   if(scroll)$('ccount').scrollIntoView({behavior:'smooth',block:'start'});
 }
-function chips(){}
+function chips(){$('cchips').innerHTML=CATS.map(([k,l])=>`<button type="button" data-k="${k}" aria-pressed="${state.cat===k}">${l}</button>`).join('')}
+$('cchips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.cat=b.dataset.k;resetF();chips();apply()});
 function syncCats(){const on=location.hash==='#catalogo';document.querySelectorAll('.cat').forEach(c=>c.setAttribute('aria-pressed',on&&CMAP[c.dataset.c]===state.cat));syncMenu()}
 function openCat(){$('cq').value=$('q').value=state.q;$('csort').value=state.sort;syncSel();chips();apply()}
 function goCat(cat,q,mod){if(cat)state.cat=cat;if(q!=null)state.q=q;resetF();state.mod=mod||'';$('q').value=$('cq').value=state.q;if(location.hash==='#catalogo'){chips();apply()}else location.hash='#catalogo'}
