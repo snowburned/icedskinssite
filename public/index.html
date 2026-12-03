@@ -477,6 +477,12 @@ details.fx[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
 .fb2[data-k=mod] .wo span,.fb2[data-k=col] .wo span{white-space:normal;line-height:1.3}
 details.fx>summary{padding:15px 4px}
 @media(max-width:980px){.cbody{grid-template-columns:minmax(0,1fr)}}
+.rp .fo em{margin-left:auto;font-style:normal;color:var(--mute);font-size:13px}
+.rp .fo[aria-selected=true]::after{padding-left:0;margin-left:12px}.rp .fo.z{opacity:.4;cursor:default}
+.rp u{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;box-shadow:0 0 7px currentColor;text-decoration:none}
+.rp .fb em{font-style:normal;color:var(--mute);font-size:12.5px}
+.rp .fl{min-width:260px}
+.cmain .ctl{margin:0 0 14px}.cmain .cchips{padding:0 0 18px}
 </style>
 </head>
 <body>
@@ -550,14 +556,15 @@ details.fx>summary{padding:15px 4px}
     <div><h1>Catálogo completo</h1><p>Não achou no estoque? A gente encomenda qualquer item do jogo pra você.</p></div>
     <div class="cnt" id="ccount"></div>
   </div>
-  <div class="cchips" id="cchips"></div>
   <div class="cbody" id="cbody">
     <aside class="wf" id="wf"><div class="wfh"><h3>Filtros</h3><button type="button" class="wft" id="wft" aria-expanded="false">Mostrar</button></div><div id="wfs"></div><button type="button" class="wclr2" id="wclr" disabled><span>✕</span>Limpar filtros</button></aside>
     <div class="cmain">
       <div class="ctl">
         <label class="cs"><svg><use href="#i-search"/></svg><input id="cq" type="search" placeholder="Buscar pelo nome da skin" aria-label="Buscar no catálogo"></label>
+        <div class="fs rp" id="rp"><button type="button" class="fb" id="rpb" aria-haspopup="listbox" aria-expanded="false"><span>Todas as raridades</span><svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button><div class="fl" id="rpl" role="listbox" aria-multiselectable="true"></div></div>
         <select id="csort" aria-label="Ordenar"><option value="rar">Ordenar por: maior raridade</option><option value="az">Ordenar por: nome (A a Z)</option><option value="za">Ordenar por: nome (Z a A)</option></select>
       </div>
+      <div class="cchips" id="cchips"></div>
       <div class="cgrid" id="cgrid"></div>
       <nav class="pager" id="cpager" aria-label="Paginação do catálogo"></nav>
     </div>
@@ -710,7 +717,11 @@ function buildFilters(inC,base0){
   const chk=(k,v,lab,n,on,dot)=>{const off=!n&&!on;return `<label class="wo${off?' z':''}"><input type="checkbox" data-f="${k}" data-v="${esc(String(v))}"${on?' checked':''}${off?' disabled':''}><i></i><span>${dot||''}${esc(lab)}</span><em>(${f(n)})</em></label>`};
   const out=[],add=(k,t,body,n)=>{if(body)out.push(`<details class="fx" data-k="${k}"${OPEN.has(k)?' open':''}><summary>${t}${n?`<b class="fc">${n}</b>`:''}</summary><div class="fb2" data-k="${k}">${body}</div></details>`)};
   const rs=[...new Set(inC.map(it=>it.r))].filter(Boolean).sort((a,b)=>(RANK[b]||0)-(RANK[a]||0)||a.localeCompare(b));
-  if(rs.length>1){const m=cnt('rar',it=>it.r);add('rar','Raridade',rs.map(r=>chk('rar',r,r,m.get(r)||0,state.rr.includes(r),RCOL[r]?`<u style="background:${RCOL[r]};color:${RCOL[r]}"></u>`:'')).join(''),state.rr.length)}
+  {const m=cnt('rar',it=>it.r),sv=rpl.scrollTop,dot=r=>RCOL[r]?`<u style="background:${RCOL[r]};color:${RCOL[r]}"></u>`:'';
+   rp.hidden=rs.length<2;
+   rpl.innerHTML=rs.map(r=>{const on=state.rr.includes(r),c=m.get(r)||0,off=!c&&!on;return `<div role="option" class="fo${off?' z':''}" data-v="${esc(r)}" aria-selected="${on}">${dot(r)}<span>${esc(r)}</span><em>(${f(c)})</em></div>`}).join('');
+   rpl.scrollTop=sv;
+   const k=state.rr.length;$('rpb').firstElementChild.innerHTML=k?dot(state.rr[0])+esc(state.rr[0])+(k>1?` <em>+${k-1}</em>`:''):'Todas as raridades'}
   if(inC.some(it=>it.wr)){const c=WEARS.map(([b])=>base0.reduce((n,it)=>n+(pass(it,'wear')&&(it.wr&b)?1:0),0));add('wear','Desgaste',WEARS.map(([b,l],i)=>chk('wear',b,l,c[i],!!(state.wear&b))).join(''),WEARS.filter(([b])=>state.wear&b).length)}
   if(inC.some(it=>it.st)){const n=base0.reduce((a,it)=>a+(pass(it,'stt')&&it.st?1:0),0);add('stt','StatTrak\u2122',chk('stt','1','Somente StatTrak\u2122',n,!!state.stt),state.stt?1:0)}
   if(inC.some(it=>it.sv)){const n=base0.reduce((a,it)=>a+(pass(it,'sv')&&it.sv?1:0),0);add('sv','Souvenir',chk('sv','1','Somente Souvenir',n,!!state.sv),state.sv?1:0)}
@@ -741,6 +752,11 @@ $('wfs').addEventListener('change',e=>{
 });
 $('wclr').onclick=()=>{resetF();apply()};
 $('wft').onclick=()=>{const o=$('wf').classList.toggle('open');$('wft').textContent=o?'Ocultar':'Mostrar';$('wft').setAttribute('aria-expanded',o)};
+const rp=$('rp'),rpl=$('rpl');
+$('rpb').onclick=e=>{e.stopPropagation();const o=rp.classList.toggle('open');$('rpb').setAttribute('aria-expanded',o);if(o)document.querySelectorAll('.fs.open').forEach(x=>{if(x!==rp)x.classList.remove('open')})};
+rpl.addEventListener('click',e=>{const o=e.target.closest('.fo');if(!o||o.classList.contains('z'))return;const v=o.dataset.v,i=state.rr.indexOf(v);if(i<0)state.rr.push(v);else state.rr.splice(i,1);apply()});
+document.addEventListener('click',e=>{if(!rp.contains(e.target)){rp.classList.remove('open');$('rpb').setAttribute('aria-expanded','false')}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')rp.classList.remove('open')});
 let tok=0;
 async function apply(){
   const my=++tok;syncCats();
