@@ -464,6 +464,19 @@ details.fx[open]>summary::after{transform:rotate(-135deg) translateY(-2px)}
 .wclr2:disabled{opacity:.4;cursor:default}
 .cmain .ctl{margin:0 0 18px}
 @media(max-width:980px){.wo{border:0;border-radius:10px;padding:10px 6px}.wft{display:inline-block;background:none;border:1px solid var(--line);border-radius:99px;padding:6px 14px;color:var(--text);font:700 13px Archivo;cursor:pointer}.wfh{display:flex;align-items:center;justify-content:space-between;margin:0}.wf:not(.open) #wfs,.wf:not(.open) .wclr2{display:none}}
+.cbody{grid-template-columns:290px minmax(0,1fr)}
+.wf{padding:20px 18px;scrollbar-width:thin;scrollbar-color:rgba(120,150,200,.28) transparent}
+.wf::-webkit-scrollbar,.fb2::-webkit-scrollbar{width:6px}
+.wf::-webkit-scrollbar-thumb,.fb2::-webkit-scrollbar-thumb{background:rgba(120,150,200,.28);border-radius:99px}
+.fb2{max-height:none;overflow:visible;padding:0 0 10px}
+.fb2[data-k=col]{max-height:300px;overflow-y:auto;padding-right:6px;scrollbar-width:thin;scrollbar-color:rgba(120,150,200,.28) transparent}
+.fb2[data-k=cat]{display:grid;grid-template-columns:1fr 1fr;gap:0 6px}
+.wo{padding:8px 6px;gap:10px;font:600 14px Archivo}
+.wo span{flex:1;min-width:0;display:flex;align-items:center;white-space:nowrap}
+.wo em{flex:none;font-size:13px}.wo u{flex:none}
+.fb2[data-k=mod] .wo span,.fb2[data-k=col] .wo span{white-space:normal;line-height:1.3}
+details.fx>summary{padding:15px 4px}
+@media(max-width:980px){.cbody{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
