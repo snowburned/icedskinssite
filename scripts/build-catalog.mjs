@@ -46,7 +46,7 @@ const wearMask = (lo, hi) => {
 
 const byName = (a, b) => a.n.localeCompare(b.n);
 const jobs = {
-  skins: async () => (await get('skins')).map((s) => ({ ...base(s, skinCat(s)), w: s.weapon?.name || '', st: s.stattrak ? 1 : 0, sv: s.souvenir ? 1 : 0, ...(wearMask(s.min_float, s.max_float) ? { wr: wearMask(s.min_float, s.max_float) } : {}) })),
+  skins: async () => (await get('skins')).map((s) => ({ ...base(s, skinCat(s)), w: s.weapon?.name || '', st: s.stattrak ? 1 : 0, sv: s.souvenir ? 1 : 0, ...(wearMask(s.min_float, s.max_float) ? { wr: wearMask(s.min_float, s.max_float) } : {}), ...(s.collections?.[0]?.name ? { co: s.collections[0].name } : {}) })),
   agents: async () => (await get('agents')).map((a) => ({ ...base(a, 'agent'), t: a.team?.name || '' })),
   stickers: async () => (await get('stickers')).map((s) => base(s, 'sticker')),
   charms: async () => (await get('keychains')).map((s) => base(s, 'charm')),
