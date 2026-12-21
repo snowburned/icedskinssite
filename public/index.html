@@ -841,8 +841,8 @@ body:has(#filterSheet[open]){overflow:hidden}
 @media(max-width:365px){#pg-cat .cchips{grid-template-columns:1fr 1fr}:is(#cgrid,#topo .rail,#pg-cart .cc) .inf{padding:9px}:is(#cgrid,#topo .rail,#pg-cart .cc) .add{font-size:11px}:is(#cgrid,#topo .rail,#pg-cart .cc) .pr b{font-size:13px}:is(#cgrid,#topo .rail,#pg-cart .cc) .off{font-size:9px}}
 
 @media(max-width:1930px){
- body:has(:is(#topo,#pg-cat):not([hidden])) .fab{position:static;flex-direction:row;justify-content:center;padding:0 0 24px}
- body:has(:is(#topo,#pg-cat):not([hidden])) .fab .up{display:none}
+ body:has(:is(#topo,#pg-cat,#pg-how):not([hidden])) .fab{position:static;flex-direction:row;justify-content:center;padding:0 0 24px}
+ body:has(:is(#topo,#pg-cat,#pg-how):not([hidden])) .fab .up{display:none}
 }
 @media(prefers-reduced-motion:reduce){#pg-cat *{transition:none!important;animation:none!important}:is(#cgrid,#topo .rail,#pg-cart .cc) .card:hover,:is(#cgrid,#topo .rail,#pg-cart .cc) .card:hover .img img{transform:none}}
 @media(min-width:721px){#pg-cat .ch2{display:grid;grid-template-columns:1fr auto;gap:5px 16px}#pg-cat .ch2 p{grid-column:1}#quoteLink{grid-column:2;grid-row:1/3}#pg-cat .ch2 h1{margin:0}} #pg-cat .cbody.nowf{grid-template-columns:minmax(0,1fr)}
@@ -943,50 +943,102 @@ body :is(header, #pg-cat) :is(button,.cat,.fb,.fo,.wo,summary,h3,.mi,.wft,.wclr2
 #topo .rail .inf h3{overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #topo .rail .img{min-height:0}
 #topo .rail .card:hover{box-shadow:0 6px 15px #02071355}
-/* Atendimento */
+/* Serviços da ICED */
 #topo .trade-banner{
- display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(16px,2vw,34px);
- position:relative;isolation:isolate;overflow:hidden;margin-top:10px;
- padding:clamp(26px,2.6vw,44px);border-radius:20px;border:1px solid #233b5b;
- background:radial-gradient(ellipse 36% 160% at 0% 50%,#11488488,transparent),
- radial-gradient(ellipse 44% 180% at 98% 100%,#273c754a,transparent),linear-gradient(110deg,#0e1e35,#0b1321 68%);
+ position:relative;isolation:isolate;overflow:hidden;
+ display:grid;grid-template-columns:36% 30% 34%;align-items:center;
+ margin-top:10px;padding:clamp(28px,2.45vw,42px) clamp(32px,3.5vw,62px);
+ border:1px solid #28466f;border-radius:20px;
+ background:radial-gradient(ellipse 30% 125% at 51% 51%,#1061cf 0%,#073573 40%,transparent 94%),
+ radial-gradient(ellipse 52% 180% at 5% -30%,#153869aa,transparent),linear-gradient(115deg,#081326,#0a162d 59%,#0c1729)
 }
-#topo .trade-banner:before{
- content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
- background:repeating-linear-gradient(-56deg,transparent 0 33px,#7db3ff0f 34px 35px);
- mask-image:linear-gradient(90deg,transparent 37%,#000 70%,transparent)
+#topo .trade-banner::before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:repeating-linear-gradient(119deg,transparent 0 33px,#70baff16 34px,transparent 35px);
+ mask-image:linear-gradient(90deg,#000,transparent 20%,#000 39%,transparent 53%,#000 62%,transparent 81%)
 }
-.trade-mark{display:grid;place-items:center;width:76px;height:76px;border-radius:23px;border:1px solid #4489e475;color:#a9d8ff;background:linear-gradient(140deg,#298aff44,#256fe011);box-shadow:inset 0 1px #b5eaff22,0 10px 35px #005eff1c}
-.trade-mark svg{width:42px;height:42px;stroke-width:1.6}
-.trade-copy h2{font:800 clamp(24px,2vw,34px)/1.16 Archivo,system-ui;letter-spacing:-.04em;margin:0}
-.trade-copy p{margin:8px 0 0;color:#b5c8df;font-size:clamp(14px,1vw,16px);line-height:1.5}
-.trade-meta{display:flex;gap:8px 18px;flex-wrap:wrap;margin-top:18px}
-.trade-meta span{display:inline-flex;align-items:center;gap:7px;color:#9eb5d1;font-size:13px}
-.trade-meta svg{width:16px;height:16px;color:#6bb8ff}
-.trade-actions{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;justify-items:stretch}
-.trade-actions a{display:flex;align-items:center;justify-content:center;gap:9px;font:700 15px Archivo,system-ui;transition:filter .2s,transform .2s}
-.trade-actions .contact{height:48px;min-width:150px;border-radius:12px;box-shadow:inset 0 1px #ffffff33,0 5px 16px #0002}
-.trade-actions .contact:hover{transform:translateY(-2px);filter:brightness(1.1)}
-.trade-actions svg{width:21px;height:21px;flex:none}
-.trade-actions .whats{color:#04231c;background:linear-gradient(165deg,#60eda6,#33d787)}
-.trade-actions .discord{color:#fff;background:linear-gradient(165deg,#6975ff,#5059dc)}
-.trade-actions .to-catalog{grid-column:1/-1;justify-self:center;color:#b4cbea;font-size:13px;padding:3px}
-.trade-actions .to-catalog:hover{color:white}
-.trade-actions .to-catalog svg{width:15px;height:15px}
-@media(max-width:1120px){#topo .trade-banner{grid-template-columns:1fr auto}.trade-mark{display:none}.trade-actions .contact{min-width:132px}}
-@media(max-width:880px){#topo .trade-banner{grid-template-columns:auto minmax(0,1fr);gap:18px}.trade-mark{display:grid;width:60px;height:60px;border-radius:16px}.trade-mark svg{width:34px;height:34px}.trade-actions{grid-column:1/-1;display:flex;align-items:center;gap:13px}.trade-actions .contact{flex:1}.trade-actions .to-catalog{margin:0 12px}}
-@media(max-width:610px){
- #topo .trade-banner{grid-template-columns:minmax(0,1fr);padding:22px;margin-top:0;border-radius:16px;gap:22px}
- .trade-copy h2{font-size:24px;text-wrap:balance}
- .trade-mark{display:none}
- .trade-meta{gap:8px 12px;margin-top:12px}
- .trade-meta span{font-size:12px}
- .trade-actions{display:grid;gap:12px 9px}
- .trade-actions .contact{height:44px;min-width:0;font-size:13px;gap:6px}
- .trade-actions svg{width:17px;height:17px}
+#topo .trade-intro{z-index:1;justify-self:start}
+#topo .trade-intro h2{font:900 clamp(28px,3.28vw,54px)/1.03 'Archivo Black','Arial Black',system-ui,sans-serif;letter-spacing:-.055em;margin:0;color:#f6fbff;transform:skewX(-8deg);transform-origin:left bottom;white-space:nowrap}
+#topo .trade-intro h2 span{display:block}
+#topo .trade-intro h2 em{font-style:normal;color:#6bc6ff;background:linear-gradient(#b7efff 10%,#57b8ff 50%,#3084ff 96%);background-clip:text;-webkit-text-fill-color:transparent}
+#topo .trade-banner a{display:inline-flex;justify-content:center;align-items:center;gap:10px;font:700 15px Archivo,"Segoe UI",Arial,sans-serif;min-height:46px;border-radius:11px;transition:filter .18s,transform .18s}
+#topo .trade-banner a:focus-visible{outline:2px solid white;outline-offset:4px}
+#topo .trade-banner a:hover{filter:brightness(1.1);transform:translateY(-2px)}
+#topo .trade-banner .to-catalog{padding:0 23px;margin-top:24px;background:var(--grad);box-shadow:inset 0 1px #ccefff6b,0 8px 25px #156eef40;color:white}
+#topo .trade-banner .to-catalog svg{height:18px;width:18px}
+#topo .trade-art{position:relative;align-self:stretch;pointer-events:none}
+#topo .trade-rank{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:128%;height:131%;overflow:visible}
+#topo .trade-emblem{filter:drop-shadow(0 9px 8px #001845aa) drop-shadow(0 -3px 12px #2cafffb0)}
+#topo .trade-info{position:relative;padding-left:clamp(12px,1.7vw,28px)}
+#topo .trade-info h3{font:800 clamp(19px,1.6vw,26px)/1.2 Archivo,"Segoe UI",Arial,sans-serif;letter-spacing:-.035em;margin:0}
+#topo .trade-info p{margin:8px 0 18px;max-width:46ch;color:#b9cce6;font-size:clamp(14px,1vw,16px);line-height:1.48}
+#topo .trade-actions{display:flex;gap:12px}
+#topo .trade-actions .contact{flex:1;max-width:176px;box-shadow:inset 0 1px #ffffff33,0 5px 16px #0002}
+#topo .trade-actions svg{width:21px;height:21px;flex:none}
+#topo .trade-actions .whats{color:#04231c;background:linear-gradient(165deg,#60eda6,#33d787)}
+#topo .trade-actions .discord{color:#fff;background:linear-gradient(165deg,#6975ff,#5059dc)}
+#topo .trade-pix{display:flex;align-items:center;gap:8px;color:#b5c9e3;font-size:13px;line-height:1.4;margin-top:15px;flex-wrap:wrap}
+#topo .trade-pix svg{color:#60eabc;width:17px;height:17px}
+#topo .trade-pix b{color:#7bf0c9;font-weight:750}
+#topo .trade-pix span{display:inline-flex;gap:6px;align-items:center}
+#topo .trade-pix span+span:before{content:"";background:#65819d;width:3px;height:3px;border-radius:50%;margin-right:2px}
+@media(max-width:1150px){
+ #topo .trade-banner{grid-template-columns:36% 26% 38%;padding-inline:30px}
+ #topo .trade-pix{font-size:12px}
+ #topo .trade-info{padding-left:8px}
 }
-@media(max-width:355px){#topo .trade-banner{padding:16px}.trade-actions .contact{font-size:12px}}
-@media(prefers-reduced-motion:reduce){.trade-actions .contact:hover,#topo .shortcut:hover img{transform:none}}
+@media(max-width:920px){
+ #topo .trade-banner{grid-template-columns:38% 19% 43%;padding:26px 22px}
+ #topo .trade-rank{width:135%}
+ #topo .trade-pix{gap:4px 12px}
+ #topo .trade-intro h2{font-size:3.38vw}
+ #topo .trade-banner a{font-size:14px;gap:7px}
+ #topo .trade-pix span+span:before{display:none}
+}
+@media(max-width:760px){
+ #topo .trade-banner{grid-template-columns:58% 42%;padding:26px;row-gap:24px;background:radial-gradient(ellipse 56% 56% at 80% 18%,#104f9f,transparent 88%),linear-gradient(140deg,#0e2442,#0a1425 80%)}
+ #topo .trade-intro h2{font-size:clamp(21px,5.4vw,40px)}
+ #topo .trade-info{grid-column:1/-1;border-top:1px solid #8cb9ff30;padding:20px 0 0}
+ #topo .trade-info p{max-width:50ch;margin-bottom:14px}
+ #topo .trade-rank{width:145%;height:124%;left:57%}
+ #topo .trade-actions .contact{max-width:none}
+ #topo .trade-banner .to-catalog{padding:0 16px;min-height:40px;margin-top:17px}
+ #topo .trade-pix{justify-content:center;gap:8px}
+ #topo .trade-pix span+span:before{display:block}
+}
+@media(max-width:480px){
+ #topo .trade-banner{padding:22px 18px;row-gap:18px;border-radius:16px}
+ #topo .trade-info h3{font-size:19px}
+ #topo .trade-intro h2{font-size:5.5vw}
+ #topo .trade-banner a{font-size:13px}
+ #topo .trade-pix{font-size:11.5px;gap:5px}
+ #topo .trade-actions{gap:9px}
+ #topo .trade-actions svg{width:18px;height:18px}
+}
+@media(max-width:365px){
+ #topo .trade-pix{flex-direction:column}
+ #topo .trade-pix span+span:before{display:none}
+ #topo .trade-banner .to-catalog{padding:0 12px}
+}
+@media(prefers-reduced-motion:reduce){#topo .trade-banner a:hover,#topo .shortcut:hover img{transform:none}}
+#p-sell .sale-payout{border-color:#2c746c;background:radial-gradient(ellipse at top,#134a434d,transparent 84%),#0a1b24}
+#p-sell .sale-payout strong{font:800 clamp(19px,1.55vw,23px)/1.2 Archivo,'Segoe UI',Arial,sans-serif;letter-spacing:-.035em;color:#84f4ce}
+#p-sell .sale-payout strong em{font-style:normal;text-wrap:balance}
+#p-sell .sale-payout strong b,#p-sell .st li:last-child b{white-space:nowrap}
+#p-sell .sale-payout strong svg{flex:none;width:25px;height:25px}
+#p-sell .sale-payout p{color:#b0c6d7;line-height:1.5}
+#p-sell .sale-payout .bxb{gap:10px;margin-top:16px}
+#p-sell .sale-payout .cbtn{margin:0;font-family:Archivo,'Segoe UI',Arial,sans-serif}
+#p-sell .sale-payout .cbtn.d{background:#5865f2;box-shadow:0 6px 18px #5865f22e}
+#p-sell .sale-payout .cbtn.w{box-shadow:0 6px 18px #25d36622}
+#p-sell .st li:last-child b{color:#83efce}
+#pg-how :is(.pt h2,.bx strong span,h1){font-family:'Archivo Black','Arial Black',system-ui,sans-serif;font-weight:900}
+@media(max-width:480px){
+ #p-sell .sale-payout strong{flex-direction:column;gap:6px;font-size:clamp(16px,4.5vw,20px)}
+ #p-sell .sale-payout .bxb{display:grid;grid-template-columns:1fr;margin-top:12px;gap:8px}
+ #p-sell .sale-payout .cbtn{justify-content:center;min-height:44px;padding:10px}
+ #p-sell .sale-payout p{text-wrap:balance}
+}
 @media(max-width:1180px){#topo .rail{--items:4}#topo .arr{display:none}}
 @media(max-width:980px){
  #topo .banner{grid-template-columns:1fr;gap:12px;margin-top:16px}
@@ -1028,10 +1080,6 @@ body :is(header, #pg-cat) :is(button,.cat,.fb,.fo,.wo,summary,h3,.mi,.wft,.wclr2
 /* Carrinho */
 #pg-cart{background:radial-gradient(ellipse 75% 460px at 42% 0%,#0e2443,transparent 82%),#070c16;min-height:68vh;--muted:#a1b3cf}
 #pg-cart .wrap{max-width:1120px;padding-block:36px 66px}
-#pg-cart [data-size="1"]{max-width:762px}
-#pg-cart [data-size="2"]{max-width:1030px}
-#pg-cart [data-size="3"]{max-width:1280px}
-#pg-cart [data-size="4"]{max-width:1520px}
 #pg-cart .stp{justify-content:center;border:0;padding:0;margin-bottom:38px;font:700 14px Archivo,system-ui;gap:18px;color:#8ea2bd}
 #pg-cart .stp li+li:before{content:"";width:clamp(28px,5vw,76px);height:1px;background:#314764;margin-right:8px}
 #pg-cart .stp .on b{box-shadow:0 0 18px #238aff42}
@@ -1044,8 +1092,6 @@ body :is(header, #pg-cat) :is(button,.cat,.fb,.fo,.wo,summary,h3,.mi,.wft,.wclr2
 #pg-cart [data-a=clear] svg,#pg-cart .cart-actions svg,#pg-cart .cbtn svg{width:18px;height:18px}
 #pg-cart .cgx{gap:26px}
 #pg-cart .cgx section{padding:0;min-width:0}
-#pg-cart .cc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:18px}
-#pg-cart .cc .card{max-width:320px}
 #pg-cart .cart-actions{display:flex;align-items:center;gap:10px;margin-top:auto}
 #pg-cart .qt{margin:0;flex:1;border:1px solid #2a4e77;border-radius:10px;background:#122843;justify-content:space-between}
 #pg-cart .qt span{font-size:15px}
@@ -1069,11 +1115,9 @@ body :is(header, #pg-cat) :is(button,.cat,.fb,.fo,.wo,summary,h3,.mi,.wft,.wclr2
 @media(max-width:980px){
  #pg-cart .cc{grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));justify-content:center}
  #pg-cart .cc .card{justify-self:center;width:100%}
- #pg-cart [data-size="1"] .cgx{grid-template-columns:minmax(0,1fr) minmax(320px,1.15fr)}
 }
 @media(max-width:720px){
  #pg-cart .wrap{padding-block:22px 34px}
- #pg-cart [data-size="1"] .cgx{grid-template-columns:1fr}
  #pg-cart .stp{font-size:12px;gap:8px;justify-content:space-between;margin-bottom:25px}
  #pg-cart .stp li,#pg-cart .stp button{flex-direction:column;gap:6px;text-align:center}
  #pg-cart .stp li+li:before{display:none}
@@ -1081,7 +1125,6 @@ body :is(header, #pg-cat) :is(button,.cat,.fb,.fo,.wo,summary,h3,.mi,.wft,.wclr2
  #pg-cart h1{font-size:clamp(20px,5.6vw,30px)}
  #pg-cart [data-a=clear]{font-size:12px;gap:4px}
  #pg-cart .cc{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
- #pg-cart [data-size="1"] .cc{grid-template-columns:minmax(0,295px)}
  #pg-cart .cgx{gap:18px}
  #pg-cart .csm{padding:19px}
  #pg-cart .cart-actions{gap:6px}
@@ -1101,11 +1144,97 @@ body :is(header, #pg-cat) :is(button,.cat,.fb,.fo,.wo,summary,h3,.mi,.wft,.wclr2
  body:has(#pg-cart:not([hidden])) .fab{position:static;flex-direction:row;justify-content:center;padding-bottom:24px}
  body:has(#pg-cart:not([hidden])) .fab .up{display:none}
 }
-@media(min-width:981px) and (max-width:1140px){#pg-cart [data-size="3"] .cc{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:980px){#pg-cart [data-size="2"]{max-width:690px}}
 @media(max-width:720px){#pg-cart .wrap{padding-inline:16px}#pg-cart .cart-heading{gap:6px}}
 #pg-cart .ff :is(input,textarea),#pg-cart .sg button{font-family:Archivo,"Segoe UI",Arial,sans-serif}
-@media(min-width:721px){#pg-cart [data-size="1"] .csm{min-height:354px;display:flex;flex-direction:column}#pg-cart [data-size="1"] .csm .cbtn{margin-top:auto}}
+/* A coluna de resumo permanece no mesmo ponto ao remover ou adicionar skins. */
+#pg-cart .wrap:not([data-size="0"]){max-width:1520px}
+#pg-cart .wrap:not([data-size="0"]) .cgx{--cart-height:360px}
+#pg-cart .wrap:not([data-size="0"]) .csm{display:flex;flex-direction:column;min-height:var(--cart-height)}
+#pg-cart .wrap:not([data-size="0"]) .csm .cbtn{margin-top:auto}
+#pg-cart .cc{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+#pg-cart [data-size="3"] .cc{grid-template-columns:repeat(3,minmax(0,1fr))}
+#pg-cart .cc .card{max-width:none;min-height:var(--cart-height);content-visibility:visible}
+#pg-cart .cc .img{flex:1 0 auto}
+#pg-cart .cc .inf{flex:0 0 auto}
+#pg-cart .cc .inf h3{margin:0 0 13px}
+#pg-cart .cc .img.missingArt{display:grid;place-content:center;gap:10px}
+#pg-cart :is([data-size="1"],[data-size="2"]) .cc{grid-template-columns:minmax(0,1fr);gap:16px}
+#pg-cart :is([data-size="1"],[data-size="2"]) .cc .card{
+ display:grid;grid-template-columns:var(--photo) minmax(0,1fr);
+ min-height:var(--row-height);background:linear-gradient(115deg,#122138,#0d1626 88%)
+}
+#pg-cart [data-size="1"] .cc{--photo:49%;--row-height:var(--cart-height)}
+#pg-cart [data-size="2"] .cc{--photo:32%;--row-height:calc((var(--cart-height) - 16px)/2)}
+#pg-cart :is([data-size="1"],[data-size="2"]) .cc .img{height:100%;min-height:0;width:100%;border-right:1px solid #ffffff08}
+#pg-cart :is([data-size="1"],[data-size="2"]) .cc .img::after{
+ inset:0 0 0 auto;height:100%;width:2px;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--c) 78%,transparent),transparent)
+}
+#pg-cart :is([data-size="1"],[data-size="2"]) .cc .img img{inset:7% 4% 3%;width:92%;height:90%}
+#pg-cart :is([data-size="1"],[data-size="2"]) .cc .inf{
+ display:grid;gap:0;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:start;
+ padding:24px clamp(24px,3.2cqw,40px);min-width:0
+}
+#pg-cart :is([data-size="1"],[data-size="2"]) .cc .off{
+ left:calc(var(--photo) + clamp(24px,3.2cqw,40px));top:23px;
+ background:#ffffff08;border-color:#ffffff12;color:#ccdcf2;font-size:12px;padding:5px 10px
+}
+#pg-cart :is([data-size="1"],[data-size="2"]) .cc .fav{top:17px;right:18px}
+#pg-cart :is([data-size="1"],[data-size="2"]) .cc .inf small{font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+#pg-cart :is([data-size="1"],[data-size="2"]) .cc h3{font-size:clamp(23px,3.6cqw,36px);line-height:1.14;letter-spacing:-.035em;margin:4px 0 0}
+#pg-cart :is([data-size="1"],[data-size="2"]) .cc .cart-actions{width:min(100%,224px);margin:0;gap:12px}
+#pg-cart [data-size="1"] .cc .inf{padding-top:80px;padding-bottom:32px}
+#pg-cart [data-size="1"] .cc .cart-actions{margin-top:34px}
+#pg-cart [data-size="2"] .cc .inf{grid-template-columns:minmax(0,1fr) auto;column-gap:18px;padding-block:56px 23px}
+#pg-cart [data-size="2"] .cc h3{font-size:clamp(20px,2.6cqw,27px)}
+#pg-cart [data-size="2"] .cc .cart-actions{grid-column:2;grid-row:1/3;align-self:center;width:186px;gap:10px}
+#pg-cart [data-size="2"] .cc .img img{inset:4% 5%;width:90%;height:92%}
+@media(min-width:981px) and (max-width:1339px){
+
+ #pg-cart .wrap:not([data-size="0"]) .cgx{grid-template-columns:minmax(0,1fr) 320px;gap:20px}
+}
+@media(min-width:1061px) and (max-width:1279px){#pg-cart [data-size="4"] .cc{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:981px) and (max-width:1060px){
+ #pg-cart [data-size="4"] .cc{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:980px){
+ #pg-cart .wrap:not([data-size="0"]) .cgx{--cart-height:300px}
+ #pg-cart [data-size="4"] .cc{grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+ #pg-cart .cc .card{min-height:0}
+}
+@container(max-width:745px){
+ #pg-cart [data-size="2"] .cc .inf{grid-template-columns:minmax(0,1fr);padding:50px 20px 16px}
+ #pg-cart [data-size="2"] .cc .cart-actions{grid-row:auto;grid-column:1;margin-top:14px}
+ #pg-cart [data-size="2"] .cc .off{left:calc(var(--photo) + 20px);top:14px}
+ #pg-cart [data-size="2"] .cc .fav{top:8px;right:12px}
+ #pg-cart [data-size="2"] .cc .img img{height:88%;top:6%}
+ #pg-cart [data-size="2"] .cc .inf small{font-size:13px}
+}
+@media(max-width:720px){
+ #pg-cart .wrap:not([data-size="0"]) .cgx{--cart-height:0px}
+ #pg-cart [data-size="4"] .cc,#pg-cart [data-size="3"] .cc{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #pg-cart :is([data-size="1"],[data-size="2"],[data-size="3"]) .cc{grid-template-columns:1fr;--photo:39%;--row-height:144px;gap:12px}
+ #pg-cart :is([data-size="1"],[data-size="2"],[data-size="3"]) .cc .inf{padding:22px 14px 16px}
+ #pg-cart :is([data-size="1"],[data-size="2"],[data-size="3"]) .cc .off{top:9px;left:8px;padding:4px 6px;font-size:10px;background:#081222cc;max-width:calc(var(--photo) - 12px)}
+ #pg-cart :is([data-size="1"],[data-size="2"],[data-size="3"]) .cc .fav{right:5px;top:6px}
+ #pg-cart :is([data-size="1"],[data-size="2"],[data-size="3"]) .cc .img img{top:16%;height:80%;width:96%;left:2%}
+ #pg-cart :is([data-size="1"],[data-size="2"],[data-size="3"]) .cc .inf small{font-size:12px;padding-right:26px}
+ #pg-cart :is([data-size="1"],[data-size="2"],[data-size="3"]) .cc h3{font-size:clamp(18px,4.8vw,23px)}
+ #pg-cart :is([data-size="1"],[data-size="2"],[data-size="3"]) .cc .cart-actions{width:min(100%,180px);margin-top:18px;gap:8px}
+ #pg-cart .cc .img.missingArt button{font-size:10px}
+}
+@media(max-width:370px){
+ #pg-cart [data-size="4"] .cc,#pg-cart [data-size="3"] .cc{grid-template-columns:1fr}
+ #pg-cart :is([data-size="1"],[data-size="2"],[data-size="3"]) .cc .inf{padding-inline:9px}
+}
+@media(max-width:720px){
+ #pg-cart [data-size="3"] .cc .card{display:grid;grid-template-columns:var(--photo) minmax(0,1fr);min-height:var(--row-height)}
+ #pg-cart [data-size="3"] .cc .img{height:100%}
+ #pg-cart [data-size="3"] .cc .img::after{inset:0 0 0 auto;height:100%;width:2px;background:linear-gradient(transparent,var(--c),transparent)}
+ #pg-cart [data-size="3"] .cc .inf{justify-content:center;gap:0;min-width:0}
+ #pg-cart [data-size="3"] .cc h3{margin:4px 0 0}
+ #pg-cart :is([data-size="1"],[data-size="2"],[data-size="3"]) .cc .off{white-space:normal;line-height:1.1;overflow-wrap:anywhere}
+ #pg-cart :is([data-size="1"],[data-size="2"],[data-size="3"]) .cc .inf small{overflow-wrap:anywhere}
+}
 </style>
 </head>
 <body>
@@ -1202,20 +1331,53 @@ body :is(header, #pg-cat) :is(button,.cat,.fb,.fo,.wo,summary,h3,.mi,.wft,.wclr2
    <div class="car"><div class="rail" id="r2" tabindex="0" aria-labelledby="t2"></div></div>
  </div></section>
 <section><div class="wrap">
-  <div class="trade-banner">
-    <div class="trade-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M5 10h22l-6-6M27 22H5l6 6"/><path d="M27 10v4M5 22v-4" opacity=".5"/></svg></div>
-    <div class="trade-copy">
-      <h2>Quer vender ou trocar uma skin?</h2>
-      <p>Envie o link do seu inventário para a equipe da ICED e peça uma cotação.</p>
-      <div class="trade-meta">
-        <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>Pagamento em 8 dias</span>
-        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8.5 12l2.5 2.5 5-5"/></svg>Sem taxas escondidas</span>
-      </div>
-    </div>
-    <div class="trade-actions">
-      <a class="contact whats" href="https://api.whatsapp.com/send/?phone=5521996282524&amp;text=Ol%C3%A1%21+Vim+pelo+site+da+Iced+Skins+e+quero+negociar+skins+de+CS+2.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.2-.7-2.7-1.1-4.4-3.8-4.6-4-.1-.2-1.1-1.5-1.1-2.800s.7-2 1-2.300c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.2.1.3 0 .5l-.4.600c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.100c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.4 0 .2 0 .8-.1 1z"/></svg>WhatsApp</a>
-      <a class="contact discord" href="https://discord.com/invite/mQpySVnsKJ" target="_blank" rel="noopener" aria-label="Falar no Discord"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><path fill-rule="evenodd" d="M5 4q2-1 4.2-1.4l.7 1.5a16 16 0 0 1 4.2 0l.7-1.5Q17 3 19 4q4 5.5 4 13a18 18 0 0 1-6.2 3.3l-1.2-2q1.3-.5 2.3-1.2l-.5-.5q-5.4 2.7-10.8 0l-.5.5q1 .7 2.3 1.2l-1.2 2A18 18 0 0 1 1 17Q1 9.5 5 4ZM8.2 10a1.9 2.3 0 1 0 0 4.6 1.9 2.3 0 1 0 0-4.6ZM15.8 10a1.9 2.3 0 1 0 0 4.6 1.9 2.3 0 1 0 0-4.6Z"/></svg>Discord</a>
+  <div class="trade-banner" id="negociar">
+    <div class="trade-intro">
+      <h2><span>COMPRA VENDA</span> <span>E <em>UPGRADE</em></span></h2>
       <a class="to-catalog" href="#catalogo">Ver catálogo <svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+    </div>
+    <div class="trade-art" aria-hidden="true"><svg class="trade-rank" viewBox="0 0 440 270" aria-hidden="true" focusable="false" style="stroke:none">
+ <defs>
+  <linearGradient id="ice-face" x1="0" y1="0" x2="0.18" y2="1">
+   <stop stop-color="#fff"/><stop offset=".28" stop-color="#9fe7ff"/><stop offset=".58" stop-color="#3196ff"/><stop offset="1" stop-color="#054bda"/>
+  </linearGradient>
+  <linearGradient id="ice-right" x1="0" y1="0" x2=".85" y2=".35">
+   <stop stop-color="#1887ff"/><stop offset=".7" stop-color="#266aff"/><stop offset="1" stop-color="#063792"/>
+  </linearGradient>
+  <linearGradient id="ice-lit">
+   <stop stop-color="#2d9bff"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#4aafff"/>
+  </linearGradient>
+  <g id="ice-arrow">
+   <path d="M-94 52 0 0 94 52 77 90 0 48-77 90Z" fill="#042775" stroke="#1874f3"/>
+   <path d="M-94 48 0 -5 94 48 77 83 0 41-77 83Z" fill="url(#ice-face)" stroke="url(#ice-lit)" stroke-width="1.6"/>
+   <path d="M0 -4 93 48 77 82 0 40Z" fill="url(#ice-right)"/>
+   <path d="M-94 48 0 -5 94 48 77 54 0 10-77 54Z" fill="url(#ice-lit)" opacity=".8"/>
+   <path d="M-77 82 0 40 77 82 75 69 0 27-75 69Z" fill="#033cbe" opacity=".65"/>
+   <path d="M-77 82-94 48-77 54 0 10 75 53 93 48" fill="none" stroke="#acffff" stroke-width="1.1" opacity=".85"/>
+   <path d="M-93 48 0 -5 93 48M0 -5V40" fill="none" stroke="url(#ice-lit)" stroke-width="1.2"/>
+  </g>
+  <g id="ice-spark"><path fill="#efffff" d="M0-10 1-1 12 0 1 1 0 10-1 1-12 0-1-1Z"/></g>
+ </defs>
+ <g fill="none" stroke="#75caff">
+  <circle cx="220" cy="135" r="122" opacity=".24"/><circle cx="220" cy="135" r="132" stroke-dasharray="1 8" stroke-width="3" opacity=".32"/>
+  <circle cx="220" cy="135" r="168" opacity=".11"/><circle cx="220" cy="135" r="98" opacity=".28" stroke-dasharray="34 135"/>
+  <path d="M12 155 220 38l208 117M70 124 220 40l150 84M70 216l150-84 150 84" opacity=".25"/>
+  <path d="M36 205 103 168M337 168l67 37M130 73l90-51 90 51" opacity=".55"/>
+ </g>
+ <g class="trade-emblem">
+  <use href="#ice-arrow" transform="translate(220 155) scale(.87)" opacity=".66"/>
+  <use href="#ice-arrow" transform="translate(220 101) scale(.94)" opacity=".9"/>
+  <use href="#ice-arrow" transform="translate(220 43)"/>
+ </g>
+ <g fill="#ace5ff"><circle cx="98" cy="135" r="2.7"/><circle cx="342" cy="135" r="2.7"/><circle cx="220" cy="257" r="2.7"/></g>
+ <use href="#ice-spark" transform="translate(219 39) scale(1.65)"/><use href="#ice-spark" transform="translate(127 91)"/><use href="#ice-spark" transform="translate(294 178)"/><use href="#ice-spark" transform="translate(337 61) scale(.65)"/><use href="#ice-spark" transform="translate(91 203) scale(.58)"/>
+</svg></div>
+    <div class="trade-info">
+      <h3>Peça uma cotação</h3>
+      <p>Envie o link do seu inventário para vender suas skins ou fazer um upgrade.</p>
+      <div class="trade-actions"><a class="contact whats" href="https://api.whatsapp.com/send/?phone=5521996282524&amp;text=Ol%C3%A1%21+Vim+pelo+site+da+Iced+Skins+e+quero+negociar+skins+de+CS+2.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" style="fill:currentColor;stroke:none"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.2 14c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.2-.7-2.7-1.1-4.4-3.8-4.6-4-.1-.2-1.1-1.5-1.1-2.800s.7-2 1-2.300c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.2.1.3 0 .5l-.4.600c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.100c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.4 0 .2 0 .8-.1 1z"/></svg>WhatsApp</a>
+      <a class="contact discord" href="https://discord.com/invite/mQpySVnsKJ" target="_blank" rel="noopener" aria-label="Falar no Discord"><svg viewBox="0 0 24 24" aria-hidden="true" style="fill:currentColor;stroke:none"><path fill-rule="evenodd" d="M5 4q2-1 4.2-1.4l.7 1.5a16 16 0 0 1 4.2 0l.7-1.5Q17 3 19 4q4 5.5 4 13a18 18 0 0 1-6.2 3.3l-1.2-2q1.3-.5 2.3-1.2l-.5-.5q-5.4 2.7-10.8 0l-.5.5q1 .7 2.3 1.2l-1.2 2A18 18 0 0 1 1 17Q1 9.5 5 4ZM8.2 10a1.9 2.3 0 1 0 0 4.6 1.9 2.3 0 1 0 0-4.6ZM15.8 10a1.9 2.3 0 1 0 0 4.6 1.9 2.3 0 1 0 0-4.6Z"/></svg>Discord</a></div>
+      <div class="trade-pix"><span><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke:currentColor;fill:none;stroke-width:1.9"><path d="m3.6 8 5.3-5.3a4.4 4.4 0 0 1 6.2 0L20.4 8H17a2 2 0 0 0-1.4.6L12 12.1 8.4 8.6A2 2 0 0 0 7 8ZM3.6 16l5.3 5.3a4.4 4.4 0 0 0 6.2 0l5.3-5.3H17a2 2 0 0 1-1.4-.6L12 11.9l-3.6 3.5A2 2 0 0 1 7 16Z" style="fill:currentColor;stroke:none"/><path d="M2 10h5l2 2-2 2H2a3.5 3.5 0 0 1 0-4zm20 0h-5l-2 2 2 2h5a3.5 3.5 0 0 0 0-4Z" style="fill:currentColor;stroke:none"/></svg><b>Na venda, Pix em 8 dias</b></span><span>Sem taxas escondidas</span></div>
     </div>
   </div>
 </div></section>
@@ -1302,9 +1464,9 @@ body :is(header, #pg-cat) :is(button,.cat,.fb,.fo,.wo,summary,h3,.mi,.wft,.wclr2
       <ol class="st">
         <li><div><h3>Avaliação justa</h3><p>Envie suas skins para nossa equipe. Garantimos a melhor cotação do mercado, baseada em dados reais e sem burocracia.</p></div></li>
         <li><div><h3>Proposta transparente</h3><p>Receba uma oferta clara e sem surpresas. Nossa prioridade é sua satisfação e a transparência em cada negociação.</p></div></li>
-        <li><div><h3>PIX na conta</h3><p>Após o período de proteção de trocas, o valor é creditado no seu PIX. Simples assim.</p></div></li>
+        <li><div><h3>Receba via Pix</h3><p>Quando a ICED compra suas skins, você recebe <b>em 8 dias</b>, após o período de proteção da troca.</p></div></li>
       </ol>
-      <div class="bx"><strong><span>Quer vender suas skins?</span></strong><p>Chame a gente no WhatsApp ou no Discord e receba sua avaliação.</p><div class="bxb"><a class="cbtn w" href="https://api.whatsapp.com/send/?phone=5521996282524&amp;text=Ol%C3%A1%21+Vim+pelo+site+da+Iced+Skins+e+quero+negociar+skins+de+CS+2.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener">Falar no WhatsApp</a><a class="cbtn d" href="https://discord.com/invite/mQpySVnsKJ" target="_blank" rel="noopener">Falar no Discord</a></div></div>
+      <div class="bx sale-payout"><strong><svg viewBox="0 0 24 24" aria-hidden="true" style="stroke:currentColor;fill:none;stroke-width:1.9"><path d="m3.6 8 5.3-5.3a4.4 4.4 0 0 1 6.2 0L20.4 8H17a2 2 0 0 0-1.4.6L12 12.1 8.4 8.6A2 2 0 0 0 7 8ZM3.6 16l5.3 5.3a4.4 4.4 0 0 0 6.2 0l5.3-5.3H17a2 2 0 0 1-1.4-.6L12 11.9l-3.6 3.5A2 2 0 0 1 7 16Z" style="fill:currentColor;stroke:none"/><path d="M2 10h5l2 2-2 2H2a3.5 3.5 0 0 1 0-4zm20 0h-5l-2 2 2 2h5a3.5 3.5 0 0 0 0-4Z" style="fill:currentColor;stroke:none"/></svg><em>Pagamento via Pix <b>em 8 dias</b></em></strong><p>Envie o link do seu inventário para pedir uma avaliação.</p><div class="bxb"><a class="cbtn w" href="https://api.whatsapp.com/send/?phone=5521996282524&amp;text=Ol%C3%A1%21+Vim+pelo+site+da+Iced+Skins+e+quero+negociar+skins+de+CS+2.&amp;type=phone_number&amp;app_absent=0" target="_blank" rel="noopener">Falar no WhatsApp</a><a class="cbtn d" href="https://discord.com/invite/mQpySVnsKJ" target="_blank" rel="noopener">Falar no Discord</a></div></div>
     </div></section>
   </div>
 </div>
@@ -1384,7 +1546,7 @@ const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u2605\u21
 function load(f){return LOAD[f]||(LOAD[f]=fetch('data/'+f+'.json?v=20261201').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{a.forEach(x=>x.k=norm(x.n));DONE.add(f);return a}).catch(()=>{delete LOAD[f];return null}))}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const full=u=>u.startsWith('http')?u:IMG+u;
-const thumb=u=>{const f=full(u);return f.startsWith(IMG)&&!/\/\d+fx\d+f$|\/\d+x\d+$/.test(f)?f+'/360fx270f':f};
+const thumb=(u,large=false)=>{const f=full(u);return f.startsWith(IMG)&&!/\/\d+fx\d+f$|\/\d+x\d+$/.test(f)?f+(large?'/720fx540f':'/360fx270f'):f};
 const nm=it=>{const p=it.n.split(' | ');if(p.length<2)return[LBL[it.c]||'',it.n];return it.c==='agent'?[p[p.length-1],p.slice(0,-1).join(' | ')]:[p[0].replace('\u2605 ',''),p.slice(1).join(' | ')]};
 const grp=it=>it.c==='agent'?it.n.split(' | ').pop():(it.w||'');
 const isHigh=it=>it.c==='knife'||it.c==='glove'||it.r==='Contraband';
@@ -1405,7 +1567,7 @@ const renderCard=(it,ix,catalog,cartItem=false)=>{const critical=ix<(catalog?5:4
   const st=STORE.items[it.n]||{},pr=st.price,old=st.old,[a,b]=nm(it),off=pr&&old&&old>pr?Math.round((1-pr/old)*100):0;
   CARDS.set(it.n,it);
   const rc=it.rc||'#2b8cff';
-  return `<article class="card" style="--c:${esc(rc)}">${off?`<span class="off">-${off}%</span>`:`<span class="off"><i style="background:${esc(rc)}"></i>${esc(it.r||LBL[it.c]||'')}</span>`}<button class="fav" type="button" data-fav="${esc(it.n)}" aria-pressed="${isFav(it.n)}" aria-label="Favoritar ${esc(it.n)}"><svg><use href="#i-heart"/></svg></button><div class="img"><img src="${esc(thumb(it.im))}" data-o="${esc(full(it.im))}" alt="${esc(it.n)}" loading="${critical?'eager':'lazy'}"${critical?' fetchpriority="high"':''} decoding="async" onload="this.classList.add('ld')"></div><div class="inf"><small title="${esc(a)}">${esc(a)}</small><h3 title="${esc(b)}">${esc(b)}</h3>${cartItem?quantityControls(it):`<div class="pr"><span>${pr?`<b>${brl(pr)}</b>${old?`<s>${brl(old)}</s>`:''}`:'<b class="q">Consultar preço</b>'}</span><button type="button" class="add${inCart(it.n)?' in':''}" data-add="${esc(it.n)}" ${catalog===true?'aria-pressed="'+inCart(it.n)+'"':'aria-label="Adicionar ou remover do carrinho"'}><svg class="adc"><use href="#i-cart"/></svg><svg class="adk" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>`}</div></article>`};
+  return `<article class="card" style="--c:${esc(rc)}">${off?`<span class="off">-${off}%</span>`:`<span class="off"><i style="background:${esc(rc)}"></i>${esc(it.r||LBL[it.c]||'')}</span>`}<button class="fav" type="button" data-fav="${esc(it.n)}" aria-pressed="${isFav(it.n)}" aria-label="Favoritar ${esc(it.n)}"><svg><use href="#i-heart"/></svg></button><div class="img"><img src="${esc(thumb(it.im,cartItem&&CART.length===1))}" data-o="${esc(full(it.im))}" alt="${esc(it.n)}" loading="${critical?'eager':'lazy'}"${critical?' fetchpriority="high"':''} decoding="async" onload="this.classList.add('ld')"></div><div class="inf"><small title="${esc(a)}">${esc(a)}</small><h3 title="${esc(b)}">${esc(b)}</h3>${cartItem?quantityControls(it):`<div class="pr"><span>${pr?`<b>${brl(pr)}</b>${old?`<s>${brl(old)}</s>`:''}`:'<b class="q">Consultar preço</b>'}</span><button type="button" class="add${inCart(it.n)?' in':''}" data-add="${esc(it.n)}" ${catalog===true?'aria-pressed="'+inCart(it.n)+'"':'aria-label="Adicionar ou remover do carrinho"'}><svg class="adc"><use href="#i-cart"/></svg><svg class="adk" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>`}</div></article>`};
 document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG'||!i.dataset.o)return;
   if(i.src!==i.dataset.o){i.src=i.dataset.o;return}
   if(i.closest('#cgrid,#topo .rail,#pg-cart .cc')){
