@@ -1572,6 +1572,7 @@ html:has(#pg-dep dialog[open]){overflow:hidden}
 }
 
 </style>
+<link rel="stylesheet" href="skin.css?v=19">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -2020,7 +2021,7 @@ let STORE={whatsapp:'5521996282524',discord:'',items:{}},hn=0;
 const storeP=fetch('data/store.json').then(r=>r.ok?r.json():null).then(j=>{if(j)STORE={...STORE,...j,items:j.items||{}}}).catch(()=>{});
 const LOAD={},DONE=new Set(),CMP=new Intl.Collator('pt-BR').compare;
 const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u2605\u2122]/g,'');
-function load(f){return LOAD[f]||(LOAD[f]=fetch('data/'+f+'.json?v=20261201').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{a.forEach(x=>x.k=norm(x.n));DONE.add(f);return a}).catch(()=>{delete LOAD[f];return null}))}
+function load(f){return LOAD[f]||(LOAD[f]=fetch('data/'+f+'.json?v=details19').then(r=>{if(!r.ok)throw 0;return r.json()}).then(a=>{a.forEach(x=>x.k=norm(x.n));DONE.add(f);return a}).catch(()=>{delete LOAD[f];return null}))}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const full=u=>u.startsWith('http')?u:IMG+u;
 const thumb=(u,large=false)=>{const f=full(u);return f.startsWith(IMG)&&!/\/\d+fx\d+f$|\/\d+x\d+$/.test(f)?f+(large?'/720fx540f':'/360fx270f'):f};
@@ -2040,11 +2041,11 @@ function quantityControls(it){
     <button type="button" data-a="rm" data-n="${name}" title="Remover" aria-label="Remover ${name}">${trashIcon}</button>
   </div>`;
 }
-const renderCard=(it,ix,catalog,cartItem=false)=>{const critical=ix<(catalog?5:4);
+const renderCard=(it,ix,catalog,cartItem=false)=>{const critical=ix<(catalog?5:4),detail=['knife','rifle','sniper','glove','pistol','smg','heavy','equip'].includes(it.c);
   const st=STORE.items[it.n]||{},pr=st.price,old=st.old,[a,b]=nm(it),off=pr&&old&&old>pr?Math.round((1-pr/old)*100):0;
   CARDS.set(it.n,it);
   const rc=it.rc||'#2b8cff';
-  return `<article class="card" style="--c:${esc(rc)}">${off?`<span class="off">-${off}%</span>`:`<span class="off"><i style="background:${esc(rc)}"></i>${esc(it.r||LBL[it.c]||'')}</span>`}<button class="fav" type="button" data-fav="${esc(it.n)}" aria-pressed="${isFav(it.n)}" aria-label="Favoritar ${esc(it.n)}"><svg><use href="#i-heart"/></svg></button><div class="img"><img src="${esc(thumb(it.im,cartItem&&CART.length===1))}" data-o="${esc(full(it.im))}" alt="${esc(it.n)}" loading="${critical?'eager':'lazy'}"${critical?' fetchpriority="high"':''} decoding="async" onload="this.classList.add('ld')"></div><div class="inf"><small title="${esc(a)}">${esc(a)}</small><h3 title="${esc(b)}">${esc(b)}</h3>${cartItem?quantityControls(it):`<div class="pr"><span>${pr?`<b>${brl(pr)}</b>${old?`<s>${brl(old)}</s>`:''}`:'<b class="q">Consultar preço</b>'}</span><button type="button" class="add${inCart(it.n)?' in':''}" data-add="${esc(it.n)}" ${catalog===true?'aria-pressed="'+inCart(it.n)+'"':'aria-label="Adicionar ou remover do carrinho"'}><svg class="adc"><use href="#i-cart"/></svg><svg class="adk" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>`}</div></article>`};
+  return `<article class="card" ${detail?'data-details="'+esc(it.id||'')+'"':''} style="--c:${esc(rc)}">${off?`<span class="off">-${off}%</span>`:`<span class="off"><i style="background:${esc(rc)}"></i>${esc(it.r||LBL[it.c]||'')}</span>`}<button class="fav" type="button" data-fav="${esc(it.n)}" aria-pressed="${isFav(it.n)}" aria-label="Favoritar ${esc(it.n)}"><svg><use href="#i-heart"/></svg></button><div class="img">${detail?'<button type="button" aria-label="Ver detalhes de '+esc(it.n)+'" aria-haspopup="dialog" class="sd-open-item"></button>':''}<img src="${esc(thumb(it.im,cartItem&&CART.length===1))}" data-o="${esc(full(it.im))}" alt="${esc(it.n)}" loading="${critical?'eager':'lazy'}"${critical?' fetchpriority="high"':''} decoding="async" onload="this.classList.add('ld')"></div><div class="inf"><small title="${esc(a)}">${esc(a)}${cartItem&&variantText(it)?' · '+esc(variantText(it)):''}</small><h3 title="${esc(b)}">${esc(b)}</h3>${cartItem?quantityControls(it):`<div class="pr"><span>${pr?`<b>${brl(pr)}</b>${old?`<s>${brl(old)}</s>`:''}`:'<b class="q">Consultar preço</b>'}</span><button type="button" class="add${inCart(it.n)?' in':''}" data-add="${esc(it.n)}" ${catalog===true?'aria-pressed="'+inCart(it.n)+'"':'aria-label="Adicionar ou remover do carrinho"'}><svg class="adc"><use href="#i-cart"/></svg><svg class="adk" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>`}</div></article>`};
 document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG'||!i.dataset.o)return;
   if(i.src!==i.dataset.o){i.src=i.dataset.o;return}
   if(i.closest('.order-thumb')){i.remove();return}
@@ -2511,6 +2512,11 @@ const CART_K='iced_cart_v1',CARDS=new Map();let CART=[],LAST={wa:'',dc:''},ORD='
 try{CART=(JSON.parse(localStorage.getItem(CART_K)||'[]')||[]).filter(x=>x&&x.n&&x.q>0)}catch(e){CART=[]}
 const inCart=n=>CART.some(x=>x.n===n),cartCount=()=>CART.reduce((a,x)=>a+x.q,0);
 function cToast(t){let e=$('ctoast');if(!e){e=document.createElement('div');e.id='ctoast';e.className='toast';e.setAttribute('role','status');document.body.appendChild(e)}e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2400)}
+function variantText(item){
+  const v=item.choice;
+  if(!v)return '';
+  return [v.type==='st'?'StatTrak™':v.type==='sv'?'Souvenir':'',v.wear].filter(Boolean).join(' · ');
+}
 function buildMsg(ch){
   if(!ORD)ORD='IS-'+Date.now().toString(36).slice(-5).toUpperCase();
   const d=new Date(),p2=n=>String(n).padStart(2,'0'),dt=p2(d.getDate())+'/'+p2(d.getMonth()+1)+'/'+d.getFullYear()+' '+p2(d.getHours())+':'+p2(d.getMinutes());
@@ -2519,7 +2525,7 @@ function buildMsg(ch){
   if(CF.nome.trim())L.push('Cliente: '+CF.nome.trim());
   if(PROF.wpp)L.push('WhatsApp: '+PROF.wpp);if(PROF.dc)L.push('Discord: '+PROF.dc);if(PROF.steam)L.push('Steam: '+PROF.steam);
   L.push(sep);
-  CART.forEach((x,i)=>{L.push((i+1)+'. '+(x.q>1?x.q+'x ':'')+x.n)});
+  CART.forEach((x,i)=>{L.push((i+1)+'. '+(x.q>1?x.q+'x ':'')+x.n+(variantText(x)?' ('+variantText(x)+')':''))});
   L.push(sep,B('Itens:')+' '+cartCount());
   if(CF.obs.trim())L.push('Obs: '+CF.obs.trim());
   L.push('Data: '+dt);
@@ -2537,7 +2543,7 @@ function checkoutItem(item,index){
   return `<li style="--rarity:${color}">
     <div class="order-thumb">${art}<svg aria-hidden="true"><use href="#i-cart"/></svg></div>
     ${item.r?`<span class="order-rarity">${esc(item.r)}</span>`:''}
-    <div class="item-name"><small>${esc(type)}</small><strong>${esc(title)}</strong></div>
+    <div class="item-name"><small>${esc(type)}${variantText(item)?" · "+esc(variantText(item)):""}</small><strong>${esc(title)}</strong></div>
     <div class="order-qty" role="group" aria-label="Quantidade de ${esc(item.n)}" data-index="${index}">
       <button type="button" data-a="checkout-minus" aria-label="Diminuir quantidade" ${item.q<=1?'disabled':''}>${checkoutIcon('<path d="M5 12h14"/>')}</button>
       <output>${Number(item.q)}</output>
@@ -2661,7 +2667,7 @@ function cartChanged(refresh=true){
   document.querySelectorAll('.add[data-add]').forEach(b=>b.classList.toggle('in',inCart(b.dataset.add)));
   if(refresh&&location.hash==='#carrinho')renderCartPage();
 }
-function addCart(n){const it=CARDS.get(n);if(!it||inCart(n))return;CART.push({n:it.n,im:it.im,r:it.r||'',c:it.c,rc:it.rc||'',q:1});cartChanged();cToast('Adicionado ao carrinho')}
+function addCart(n,choice){const it=CARDS.get(n);if(!it||inCart(n))return;CART.push({n:it.n,id:it.id,choice,im:it.im,r:it.r||'',c:it.c,rc:it.rc||'',q:1});cartChanged();cToast('Adicionado ao carrinho')}
 function openCart(){cstep='cart';if(location.hash==='#carrinho')renderCartPage();else location.hash='#carrinho'}
 const toStep=t=>{cstep=t;renderCartPage();scrollTo(0,0)};
 async function copyMsg(txt){
@@ -2720,7 +2726,7 @@ let PROF=lsGet(PF_K,{}),ORDERS=lsGet(OR_K,[]),FAV=lsGet(FV_K,[]),ptab='painel';
 if(PROF.nome)CF.nome=PROF.nome;
 const isFav=n=>FAV.some(x=>x.n===n);
 function syncFav(){$('hn').textContent=FAV.length;document.querySelectorAll('.fav[data-fav]').forEach(b=>b.setAttribute('aria-pressed',isFav(b.dataset.fav)))}
-function saveOrder(){buildMsg(cchan);const id=ORD;if(!id||ORDERS.some(o=>o.id===id))return;ORDERS.unshift({id,t:Date.now(),ch:cchan,items:CART.map(x=>({n:x.n,q:x.q,im:x.im,r:x.r,c:x.c,rc:x.rc}))});ORDERS=ORDERS.slice(0,30);lsSet(OR_K,ORDERS)}
+function saveOrder(){buildMsg(cchan);const id=ORD;if(!id||ORDERS.some(o=>o.id===id))return;ORDERS.unshift({id,t:Date.now(),ch:cchan,items:CART.map(x=>({n:x.n,id:x.id,choice:x.choice,q:x.q,im:x.im,r:x.r,c:x.c,rc:x.rc}))});ORDERS=ORDERS.slice(0,30);lsSet(OR_K,ORDERS)}
 function finishOrder(){saveOrder();LAST={wa:buildMsg('wa'),dc:buildMsg('dc')};cstep='done';CART=[];cartChanged();scrollTo(0,0)}
 const fmtD=t=>new Date(t).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
 const PI={painel:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/>',
@@ -2795,7 +2801,8 @@ $('pg-perfil').addEventListener('click',e=>{
   else if(a==='delord'){if(!confirm('Remover este pedido do histórico deste navegador?'))return;ORDERS=ORDERS.filter(x=>x.id!==b.dataset.id);lsSet(OR_K,ORDERS);renderPerfil()}
   else if(a==='wipe'){if(!confirm('Apagar perfil, pedidos, favoritos e carrinho deste navegador?'))return;PROF={};ORDERS=[];FAV=[];CART=[];ORD='';CF={nome:'',obs:''};[PF_K,OR_K,FV_K].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});cartChanged();syncFav();ptab='painel';renderPerfil();cToast('Dados apagados')}
 });
-document.addEventListener('click',e=>{const f=e.target.closest('.fav[data-fav]');if(!f)return;const n=f.dataset.fav,it=CARDS.get(n);if(isFav(n))FAV=FAV.filter(x=>x.n!==n);else if(it)FAV.push({n:it.n,im:it.im,r:it.r||'',c:it.c,rc:it.rc||'',w:it.w||'',t:it.t||''});else return;lsSet(FV_K,FAV);syncFav();if(location.hash==='#perfil')renderPerfil()});
+function toggleFavorite(n,it){if(isFav(n))FAV=FAV.filter(x=>x.n!==n);else if(it)FAV.push({id:it.id,n:it.n,im:it.im,r:it.r||'',c:it.c,rc:it.rc||'',w:it.w||'',t:it.t||''});else return;lsSet(FV_K,FAV);syncFav();if(location.hash==='#perfil')renderPerfil()}
+document.addEventListener('click',e=>{const f=e.target.closest('.fav[data-fav]');if(f)toggleFavorite(f.dataset.fav,CARDS.get(f.dataset.fav))});
 const openPerfil=t=>{ptab=t;if(location.hash==='#perfil'){renderPerfil();scrollTo(0,0)}else location.hash='#perfil'};
 document.querySelector('.ib[aria-label="Minha conta"]').addEventListener('click',()=>openPerfil('painel'));
 document.querySelector('.ib[aria-label="Favoritos"]').addEventListener('click',()=>openPerfil('fav'));
@@ -2903,5 +2910,6 @@ addEventListener('hashchange',route);route();
 document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();goCat(CMAP[a.dataset.go]||'all','')}));
 go(0);reset();initHome();initMenus();
 </script>
+<script src="skin.js?v=19"></script>
 </body>
 </html>

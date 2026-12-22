@@ -45,8 +45,19 @@ const wearMask = (lo, hi) => {
 };
 
 const byName = (a, b) => a.n.localeCompare(b.n);
+const previous = new Map(JSON.parse(await readFile(new URL('skins.json', OUT),'utf8').catch(()=>'[]')).map(i=>[i.id,i]));
+function details(s){
+  const old=previous.get(s.id);
+  const def=Number(s.weapon?.weapon_id||old?.def), paint=s.paint_index==null?(s.min_float==null?0:old?.paint):Number(s.paint_index);
+  return {
+    ...(s.min_float!=null&&s.max_float!=null?{lo:Number(s.min_float),hi:Number(s.max_float)}:{}),
+    ...(Number.isInteger(def)&&def>0?{def}:{}),
+    ...(Number.isInteger(paint)?{paint}:old?.kits?{kits:old.kits}:{}),
+    ...(s.phase?{phase:s.phase}:{})
+  };
+}
 const jobs = {
-  skins: async () => (await get('skins')).map((s) => ({ ...base(s, skinCat(s)), w: s.weapon?.name || '', st: s.stattrak ? 1 : 0, sv: s.souvenir ? 1 : 0, ...(wearMask(s.min_float, s.max_float) ? { wr: wearMask(s.min_float, s.max_float) } : {}), ...(s.collections?.[0]?.name ? { co: s.collections[0].name } : {}) })),
+  skins: async () => (await get('skins')).map((s) => ({ ...base(s, skinCat(s)), ...details(s), w: s.weapon?.name || '', st: s.stattrak ? 1 : 0, sv: s.souvenir ? 1 : 0, ...(wearMask(s.min_float, s.max_float) ? { wr: wearMask(s.min_float, s.max_float) } : {}), ...(s.collections?.[0]?.name ? { co: s.collections[0].name } : {}) })),
   agents: async () => (await get('agents')).map((a) => ({ ...base(a, 'agent'), t: a.team?.name || '' })),
   stickers: async () => (await get('stickers')).map((s) => base(s, 'sticker')),
   charms: async () => (await get('keychains')).map((s) => base(s, 'charm')),
