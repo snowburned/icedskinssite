@@ -385,14 +385,10 @@ footer img{height:44px}
 .cvf .gb{display:block;width:100%;text-align:center;margin-top:10px}
 .cem{display:grid;justify-items:center;gap:10px;text-align:center;padding:60px 10px;color:var(--mute)}.cem svg{width:46px;height:46px;color:var(--ice)}.cem p{margin:0;color:var(--text);font:400 20px 'Archivo Black'}.cem span{max-width:30ch;line-height:1.6;font-size:14px}
 .ff{display:grid;gap:6px;margin-bottom:12px;color:var(--mute);font:700 12px Archivo;letter-spacing:.04em;text-transform:uppercase}
-.ff input,.ff textarea,.pvt{width:100%;background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--text);font:500 14px Archivo;text-transform:none;letter-spacing:0;outline:none;resize:vertical}
-.ff input:focus,.ff textarea:focus,.pvt:focus{border-color:var(--ice);box-shadow:0 0 0 3px rgba(43,140,255,.15)}
-.pvt{min-height:230px;font:500 12.5px/1.6 ui-monospace,Menlo,Consolas,monospace;color:var(--frost)}
+.ff input,.ff textarea{width:100%;background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--text);font:500 14px Archivo;text-transform:none;letter-spacing:0;outline:none;resize:vertical}
+.ff input:focus,.ff textarea:focus{border-color:var(--ice);box-shadow:0 0 0 3px rgba(43,140,255,.15)}
 .hp{margin:0 0 16px;color:var(--mute);font-size:13.5px;line-height:1.6}
 .bk,.lk{background:none;border:0;color:var(--mute);font:700 13px Archivo;cursor:pointer;padding:0}.bk{margin-bottom:14px}.bk:hover,.lk:hover{color:var(--text)}.lk{display:block;margin:12px auto 0}
-.sg{display:flex;gap:4px;margin:6px 0 12px;padding:4px;border:1px solid var(--line);border-radius:99px;background:var(--glass)}
-.sg button{flex:1;border:0;border-radius:99px;padding:10px 12px;background:none;color:var(--mute);font:800 13px Archivo;cursor:pointer;transition:.2s}
-.sg button[aria-selected=true]{color:#fff;background:var(--grad)}.sg button[data-c=wa][aria-selected=true]{background:linear-gradient(180deg,#2fd27a,#17a35a)}.sg button[data-c=dc][aria-selected=true]{background:#5865f2}
 #ctoast{z-index:150}
 .cartpg .wrap{padding-top:36px;padding-bottom:30px}
 .stp{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:0 0 32px;padding:0 0 18px;border-bottom:1px solid var(--line);font:700 clamp(15px,2vw,20px) Archivo;color:var(--mute)}
@@ -412,7 +408,6 @@ footer img{height:44px}
 .csm .hp{margin:14px 0 18px;font-size:13px}
 .csm .cbtn,.cdn .cbtn{justify-content:center;padding:15px 22px;border:0;cursor:pointer}.csm .cbtn{width:100%}
 .csm .gb{display:block;width:100%;text-align:center;margin-top:10px}
-.sl{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px;max-height:260px;overflow:auto}.sl li{display:flex;gap:10px;color:var(--mute);font-size:13.5px;line-height:1.4}.sl b{min-width:28px;color:var(--frost)}
 .cdn{display:grid;justify-items:center;gap:14px;text-align:center;padding:50px 10px}
 .cdn .okc{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:linear-gradient(180deg,#2fd27a,#17a35a);box-shadow:0 0 50px rgba(47,210,122,.35)}.cdn .okc svg{width:42px;height:42px;stroke:#fff;stroke-width:3}
 .cdn h2{margin:0;font:400 clamp(28px,4vw,40px) 'Archivo Black'}.cdn p{margin:0;max-width:54ch;color:var(--mute);line-height:1.7}
@@ -849,8 +844,8 @@ body :is(header, #pg-cat) :is(button,.cat,.fb,.fo,.wo,summary,h3,.mi,.wft,.wclr2
 #topo .campaign::before{content:none}
 #topo .campaign>svg{width:100%;height:100%;stroke:none;fill:none;font:900 16px 'Archivo Black','Arial Black',system-ui,sans-serif;letter-spacing:-.035em}
 #topo .campaign .skin-art{filter:drop-shadow(0 -2px 1px #ddffff85) drop-shadow(1px 4px 2px #000c) drop-shadow(0 18px 12px #020215c7)}
-#topo .campaign .ad-cta{transition:filter .18s}
-#topo .campaign:hover .ad-cta{filter:drop-shadow(0 0 13px #a0efff99) brightness(1.09)}
+#topo .campaign .showcase-action{transition:filter .18s}
+#topo .campaign:hover .showcase-action{filter:drop-shadow(0 0 13px #a0efff99) brightness(1.09)}
 #topo .shortcuts{display:grid;grid-template-rows:repeat(2,1fr);gap:var(--tile-gap)}
 #topo .shortcut{
  --accent:#5ae5ff;--flash:#0076ff;--base:#051146;
@@ -879,7 +874,7 @@ body :is(header, #pg-cat) :is(button,.cat,.fb,.fo,.wo,summary,h3,.mi,.wft,.wclr2
 #topo .view .arr{background:#060a20c4}
 
 #topo .view{overflow:visible;width:100%}
-#topo .ad-frame{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
+#topo .showcase-viewport{position:absolute;inset:0;overflow:hidden;border-radius:inherit}
 #topo .view .dots{top:100%;bottom:auto;background:none;backdrop-filter:none;margin-top:2px}
 #topo .view .dots button{height:24px;width:26px}
 #topo .view .dots button[aria-current=true]::after{background:#70c3ff}
@@ -1106,7 +1101,7 @@ body :is(header, #pg-cat) :is(button,.cat,.fb,.fo,.wo,summary,h3,.mi,.wft,.wclr2
  body:has(#pg-cart:not([hidden])) .fab .up{display:none}
 }
 @media(max-width:720px){#pg-cart .wrap{padding-inline:16px}#pg-cart .cart-heading{gap:6px}}
-#pg-cart .ff :is(input,textarea),#pg-cart .sg button{font-family:Archivo,"Segoe UI",Arial,sans-serif}
+#pg-cart .ff :is(input,textarea){font-family:Archivo,"Segoe UI",Arial,sans-serif}
 /* A coluna de resumo permanece no mesmo ponto ao remover ou adicionar skins. */
 #pg-cart .wrap:not([data-size="0"]){max-width:1520px}
 #pg-cart .wrap:not([data-size="0"]) .cgx{--cart-height:360px}
@@ -1198,12 +1193,57 @@ body :is(header, #pg-cat) :is(button,.cat,.fb,.fo,.wo,summary,h3,.mi,.wft,.wclr2
 }
 /* Depoimentos */
 #pg-dep .voices-layout{display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.45fr);align-items:center;gap:clamp(32px,4vw,68px);padding-block:46px 52px}
-.voices-intro h1{font:900 clamp(38px,4.05vw,64px)/1.12 'Archivo Black','Arial Black',system-ui;letter-spacing:-.045em;margin:0;background:linear-gradient(165deg,white 12%,#aad4ff 95%);background-clip:text;color:transparent}
-.voices-intro p{font-size:16px;color:#a9bed8;line-height:1.58;max-width:39ch;margin:19px 0 24px}
-.voices-intro .rate{font-weight:650;font-size:13px;padding:9px 16px;gap:9px}
-.voices-intro .dbtn{margin-top:26px}
-.voices-intro .cbtn{border-radius:12px;min-height:48px;padding:12px;box-shadow:0 6px 22px #197cff2e;font:750 15px Archivo,system-ui}
-.voices-intro .cbtn.d{background:#5865f2}
+#pg-dep{background:radial-gradient(ellipse 46% 77% at 15% 17%,#0d2d54a8,transparent 83%),radial-gradient(ellipse 25% 44% at 30% 45%,#115bd625,transparent)}
+.voices-intro{min-width:0;position:relative;isolation:isolate;container-type:inline-size}
+.voices-intro:before{content:"";position:absolute;pointer-events:none;z-index:-1;inset:-4% -4% 4% 0;background:radial-gradient(circle,#66bbff45 1px,transparent 1.4px) 0 0/12px 12px;mask-image:radial-gradient(ellipse 43% 36% at 78% 38%,#0009,transparent)}
+.voices-intro .back{font-size:14px;margin-bottom:clamp(28px,2.6vw,40px);color:#9db5d1}
+.voices-intro .back:hover{color:white}
+.voices-intro h1{font:900 clamp(37px,4.2vw,66px)/1.065 'Archivo Black','Arial Black',system-ui;letter-spacing:-.053em;margin:0;color:#f6faff;font-size:min(12.65cqw,66px)}
+.voices-intro h1 span{display:inline-block;position:relative;white-space:nowrap}
+.voices-intro .ice-rays{position:absolute;left:105%;top:-8%;width:.69em;height:.7em;stroke:none;fill:#65c7ff;filter:drop-shadow(0 2px 8px #168bff85)}
+.voices-intro .endorse{color:#51b2ff;background:linear-gradient(106deg,#8adfff 0%,#43adff 48%,#277eff 95%);background-clip:text;-webkit-text-fill-color:transparent}
+.endorse svg{position:absolute;top:95%;left:1%;width:98%;height:.29em;stroke:none;fill:#3799ff;filter:drop-shadow(0 2px 7px #087af68c)}
+.voices-intro p{font:500 clamp(15px,1.17vw,17px)/1.55 Archivo,system-ui;color:#b3c6df;max-width:42ch;margin:clamp(23px,6.6cqw,34px) 0 18px;text-wrap:pretty}
+.voice-proof,.voice-faces,.voice-faces span{display:flex;align-items:center}
+.voice-proof{gap:12px;background:none;border:0;padding:3px 0;color:#ddebff;text-align:left;font:700 14px Archivo,system-ui}
+.voice-proof svg{width:16px;height:16px;color:#8dbbff;margin-left:-6px;transition:transform .2s}
+.voice-proof:hover{color:#77c3ff}
+.voice-proof:hover svg{transform:translateX(3px)}
+.voice-faces span{box-sizing:border-box;justify-content:center;width:36px;height:36px;border-radius:50%;border:2px solid #091325;font:800 14px Archivo,system-ui;background:linear-gradient(150deg,color-mix(in srgb,var(--a),white 28%),var(--a) 58%,#0d132d);color:white;box-shadow:inset 0 1px 1px #ffffff48}
+.voice-faces span+span{margin-left:-9px}
+.voice-faces span:last-child{background:#192c4b;color:#a9d3ff;font-size:12px}
+.voices-intro .dbtn{flex-direction:row;margin-top:25px;max-width:410px;gap:12px}
+.voices-intro .cbtn{flex:1;gap:10px;padding:12px 8px;border-radius:12px;min-height:51px;border:1px solid #65baff80;box-shadow:inset 0 1px 0 #ffffff45,0 7px 25px #157aff3d;font:800 15px Archivo,system-ui;background:linear-gradient(170deg,#47acff,#1a74f3 77%)}
+.voices-intro .cbtn svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2.1}
+.voices-intro .cbtn.d{background:linear-gradient(130deg,#5865f239,#5865f21c);border-color:#818bff77;color:#d2d6ff;box-shadow:inset 0 1px 0 #b7c5ff14}
+.voices-intro .cbtn.d:hover{background:#5865f247}
+.voices-intro .cbtn img{width:29px;height:29px;margin:-4px;filter:brightness(0) saturate(100%) invert(67%) sepia(55%) saturate(2156%) hue-rotate(198deg)}
+@media(max-width:980px){
+ .voices-intro .back{margin-bottom:22px}
+ .voices-intro h1{font-size:min(12.65cqw,48px)}
+ .voices-intro p{font-size:15px;margin:22px 0 12px}
+ .voices-intro .dbtn{margin-top:16px}
+ .voices-intro:before{right:0}
+}
+@media(max-width:640px){
+ #pg-dep .voices-layout{padding-inline:18px}
+ .voices-intro p{font-size:14px}
+ .voice-proof{font-size:13px;gap:9px}
+ .voice-faces span{width:32px;height:32px;font-size:12px}
+ .voices-intro .dbtn{gap:9px}
+ .voices-intro .cbtn{font-size:clamp(12px,3.5vw,14px);min-height:46px;gap:6px;padding-inline:3px}
+ .voices-intro .cbtn img{width:25px;height:25px;margin:-3px}
+}
+
+@container(max-width:360px){
+ .voice-proof{font-size:13px;gap:9px}
+ .voice-faces span:last-child{display:none}
+ .voice-faces span{width:32px;height:32px}
+}
+@container(max-width:304px){
+ .voice-proof{font-size:12px;gap:7px}
+ .voice-faces span{width:29px;height:29px}
+}
 .voices-area{min-width:0}
 #voices-reel{display:grid;gap:22px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 94%,transparent)}
 .voices{overflow:hidden;padding:3px 0;min-width:0}
@@ -1249,20 +1289,9 @@ body :is(header, #pg-cat) :is(button,.cat,.fb,.fo,.wo,summary,h3,.mi,.wft,.wclr2
 html:has(#pg-dep dialog[open]){overflow:hidden}
 @media(max-width:980px){
  #pg-dep .voices-layout{grid-template-columns:minmax(0,1fr);gap:25px;padding-block:25px}
- .voices-intro h1 br{display:none}
- .voices-intro h1{max-width:20ch;font-size:clamp(31px,6vw,45px)}
- .voices-intro p{margin:12px 0 15px;max-width:52ch}
- .voices-intro .back{margin-bottom:17px}
- .voices-intro .dbtn{flex-direction:row;max-width:440px;margin-top:18px}
- .voices-intro .cbtn{flex:1;gap:7px;font-size:14px;padding-inline:6px}
- .voices-intro .cbtn img{width:19px;height:19px}
  #voices-reel{gap:10px}
 }
 @media(max-width:640px){
- .voices-intro h1{font-size:clamp(30px,8vw,40px)}
- .voices-intro p{font-size:14px}
- .voices-intro .rate{font-size:12px}
- .voices-intro .cbtn{font-size:12px}
  #pg-dep .msg>div{padding:15px}
  .voices-set .msg{width:min(310px,81vw)}
  .voices-set{gap:12px;padding-right:12px}
@@ -1377,6 +1406,114 @@ html:has(#pg-dep dialog[open]){overflow:hidden}
  .profile-actions{align-items:flex-start!important;flex-direction:column}
  .profile-actions .cbtn{width:100%}
 }
+/* Finalizar pedido */
+#pg-cart .checkout{max-width:1152px}
+#pg-cart .checkout .stp{margin-bottom:32px}
+#pg-cart .checkout .cgx{grid-template-columns:minmax(0,1.48fr) minmax(360px,1fr);gap:24px}
+#pg-cart .checkout :is(section,.csm){min-width:0;padding:26px;border:1px solid #253a57;border-radius:18px;background:linear-gradient(140deg,#101e33,#0b1423 76%);box-shadow:0 12px 32px #01071626}
+#pg-cart .checkout .csm{background:radial-gradient(ellipse at 95% 0%,#15599c2b,transparent 61%),linear-gradient(145deg,#132743,#0c1729 64%);border-color:#2c4669}
+.checkout :is(button,summary){cursor:pointer}
+.checkout svg{width:19px;height:19px;flex:none}
+.checkout .cart-heading button,.order-message button,.open-server{border:0;background:none;font:700 14px Archivo,system-ui;display:flex;align-items:center;gap:7px;padding:7px 0;color:#adcae8}
+.checkout .cart-heading button:hover,.order-message button:hover,.open-server:hover{color:white}
+.checkout h2{display:flex;gap:10px;align-items:center;margin:0;font:900 clamp(18px,1.5vw,21px)/1.25 'Archivo Black',system-ui;letter-spacing:-.038em}
+.checkout h2 svg{color:#69b6ff;width:23px;height:23px}
+.channel-options{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:19px 0 24px}
+.channel-options button{--ink:#4be499;--rgb:39 217 133;display:flex;align-items:center;gap:12px;color:#e3edff;border:1px solid #2c405d;background:#0a1526;border-radius:13px;padding:15px;font:800 16px Archivo,system-ui;transition:background .18s,border-color .18s}
+.channel-options button[data-c=dc]{--ink:#abb3ff;--rgb:124 137 255}
+.channel-options button:hover{border-color:rgb(var(--rgb)/.62)}
+.channel-options button[aria-pressed=true]{background:linear-gradient(115deg,rgb(var(--rgb)/.17),rgb(var(--rgb)/.06));border-color:rgb(var(--rgb)/.78);box-shadow:inset 0 0 16px rgb(var(--rgb)/.045);color:white}
+.channel-logo,.channel-options i{display:grid;place-items:center;flex:none}
+.channel-logo{width:40px;height:40px;border-radius:12px;background:#23cc74;color:#062c1c}
+.channel-logo svg{width:25px;height:25px}
+[data-c=dc] .channel-logo{background:#5865f2}
+.channel-logo img{width:38px;height:38px;object-fit:contain}
+.channel-options i{margin-left:auto;width:20px;height:20px;border:1.5px solid #47617f;color:transparent;border-radius:50%}
+.channel-options i svg{width:15px;height:15px;stroke-width:3}
+.channel-options [aria-pressed=true] i{background:var(--ink);border-color:var(--ink);color:#091a2a}
+.contact-field{display:grid;gap:8px;margin-top:18px;grid-template-columns:minmax(0,1fr);font:700 14px Archivo,system-ui}
+.contact-field>span{display:flex;align-items:center;gap:6px}
+.contact-field small{font-size:13px;color:#9aaec9;font-weight:500}
+#note-count{margin-left:auto;font-variant-numeric:tabular-nums}
+.name-box{position:relative}
+.name-box svg{position:absolute;left:14px;color:#83a5cd;pointer-events:none}
+.contact-field :is(input,textarea){border-radius:10px;border:1px solid #293c58;background:#071121;color:#e6f0ff;padding:12px 14px;font:500 15px/1.4 Archivo,system-ui;min-width:0;width:100%;outline:none;resize:vertical}
+.contact-field input{padding-left:43px}
+.contact-field textarea{min-height:80px}
+.contact-field :is(input,textarea)::placeholder{color:#8398b5;opacity:1}
+.contact-field :is(input,textarea):focus{border-color:#469ffa;box-shadow:0 0 0 3px #2688ff1c}
+.order-message{border-top:1px solid #24354c;margin-top:21px;padding-top:16px}
+.order-message summary{display:flex;align-items:center;gap:9px;color:#a4ceff;list-style:none;font:700 14px Archivo,system-ui;padding:4px 0}
+.order-message summary::-webkit-details-marker{display:none}
+.order-message summary:hover{color:white}
+.order-message summary svg:last-child{margin-left:auto;transform:rotate(90deg);width:16px;height:16px}
+.order-message[open] summary svg:last-child{transform:rotate(-90deg)}
+.message-body{margin-top:13px;background:#081324;padding:16px;border-radius:12px;border:1px solid #263954}
+#cpv{font:500 14px/1.65 Archivo,system-ui;overflow:auto;max-height:250px;overflow-wrap:anywhere;color:#c4d8ee;white-space:pre-wrap;user-select:text}
+#cpv strong{color:#f1f7ff}
+#cpv hr{border:none;border-top:1px dashed #324e70;margin:9px 0}
+.order-message button{font-size:13px;margin-top:10px;padding-bottom:0;color:#78baff}
+.checkout-items{list-style:none;margin:20px 0 0;padding:0;max-height:clamp(190px,34vh,340px);overflow:auto;scrollbar-width:thin;scrollbar-color:#314e6d transparent}
+.checkout-items li{display:flex;align-items:center;gap:15px;padding-block:14px;border-bottom:1px solid #283a53}
+.checkout-items li:first-child{padding-top:0}
+.checkout-items li:only-child{padding-block:4px 19px}
+.checkout-items li>div{min-width:0;overflow-wrap:anywhere}
+.checkout-items small,.checkout-items strong{display:block}
+.checkout-items small{font:600 13px Archivo,system-ui;color:#aec5e2}
+.checkout-items strong{font:800 18px/1.25 Archivo,system-ui;letter-spacing:-.025em;margin-top:3px}
+.checkout-items b{margin-left:auto;padding:4px 9px;flex:none;background:#223854;border-radius:8px;color:#c8e2ff;font:700 14px Archivo,system-ui}
+.order-rarity{display:flex;align-items:center;gap:6px;color:#b5c7df;margin-top:6px;font-size:12px}
+.order-rarity:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--rarity);box-shadow:0 0 8px var(--rarity)}
+.order-thumb{position:relative;background:#152740;background:radial-gradient(ellipse at 50% 85%,color-mix(in srgb,var(--rarity) 21%,transparent),transparent 90%),linear-gradient(135deg,#1b2f49,#0b1424);width:31%;max-width:115px;aspect-ratio:1.33;display:grid;place-items:center;flex:none;border:1px solid #304664;border-radius:11px;overflow:hidden}
+.order-thumb:after{content:"";position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--rarity),transparent)}
+.order-thumb img{position:absolute;width:95%;height:95%;object-fit:contain;filter:drop-shadow(0 6px 4px #0008)}
+.order-thumb svg{color:#91abd1;width:24px;height:24px}
+.order-thumb img+svg{display:none}
+.checkout-count{display:flex;justify-content:space-between;align-items:center;color:#c1d2e9;font-weight:600;padding:17px 0}
+.checkout-count strong{font-size:18px;color:white}
+.checkout-hint{display:flex;gap:10px;color:#b6cde8;background:#112743;border:1px solid #254568;padding:13px;border-radius:11px;font:500 14px/1.5 Archivo,system-ui}
+.checkout-hint svg{color:#78bdff;margin-top:1px}
+#pg-cart .checkout .csm .cbtn{min-height:51px;margin-top:20px;gap:9px;font:800 15px Archivo,system-ui;box-shadow:inset 0 1px 1px #ffffff47,0 5px 20px #0002}
+#pg-cart .checkout .csm .cbtn svg{width:21px;height:21px;stroke:currentColor;fill:none}
+.checkout [data-a=sendwa]{color:#032415;background:linear-gradient(175deg,#4bea9d,#22ce74)}
+.checkout [data-a=copy]{background:linear-gradient(170deg,#7585ff,#5360ee)}
+.open-server{justify-content:center;margin-top:8px;color:#b3bcff;padding-bottom:0}
+.open-server img{width:27px;height:27px}
+.open-server svg{width:15px;height:15px}
+@media(max-width:1040px){
+ #pg-cart .checkout .cgx{gap:16px;grid-template-columns:minmax(0,1.35fr) minmax(314px,1fr)}
+ #pg-cart .checkout :is(section,.csm){padding:20px}
+ .channel-options button{padding:12px;gap:8px;font-size:14px}
+ .channel-logo{width:35px;height:35px}
+ .channel-options{gap:10px}
+ .checkout-items li{gap:10px}
+}
+@media(max-width:830px){
+ #pg-cart .checkout{max-width:650px}
+ #pg-cart .checkout .cgx{grid-template-columns:minmax(0,1fr)}
+ #pg-cart .checkout .stp{margin-bottom:24px}
+ .contact-field :is(input,textarea){font-size:16px}
+ .order-thumb{max-width:96px}
+}
+@media(max-width:520px){
+ #pg-cart .checkout :is(section,.csm){padding:17px;border-radius:14px}
+ .checkout .cart-heading button{font-size:12px;gap:3px}
+ .checkout .cart-heading button span{display:none}
+ .channel-options{margin:15px 0 17px;gap:8px}
+ .channel-options button{position:relative;flex-direction:column;gap:7px;padding:12px 5px}
+ .channel-options i{position:absolute;top:9px;right:9px;width:16px;height:16px}
+ .channel-options i svg{height:12px;width:12px}
+ .channel-logo{width:32px;height:32px;border-radius:9px}
+ .channel-logo svg{width:21px;height:21px}
+ .channel-logo img{width:28px;height:28px}
+ .contact-field{margin-top:14px}
+ .order-message{margin-top:15px;padding-top:12px}
+ .checkout-items strong{font-size:16px}
+ .checkout-items b{font-size:13px;padding:4px 6px}
+ .checkout-hint{padding:11px;font-size:13px}
+ #pg-cart .checkout .csm .cbtn{font-size:14px;padding-inline:6px}
+}
+
 </style>
 </head>
 <body>
@@ -1427,7 +1564,7 @@ html:has(#pg-dep dialog[open]){overflow:hidden}
 
 <main id="topo">
 <div class="banner"><div class="view" role="region" aria-label="Destaques da ICED" aria-roledescription="carrossel">
-  <div class="ad-frame"><div class="track" id="track">
+  <div class="showcase-viewport"><div class="track" id="track">
 <a class="slide campaign" href="#catalogo" data-go="todos" aria-label="Sua próxima skin de CS2. Ver catálogo"><svg aria-hidden="true" viewBox="0 0 1200 360" preserveAspectRatio="none">
  <defs>
  <linearGradient id="base1" x2="1" y2=".3"><stop offset="0" stop-color="#030824"/><stop offset="0.5" stop-color="#07174b"/><stop offset="1" stop-color="#030727"/></linearGradient>
@@ -1456,7 +1593,7 @@ html:has(#pg-dep dialog[open]){overflow:hidden}
  <g aria-hidden="true" transform="translate(0 220)"><linearGradient id="type1" x2="0" y2="1"><stop offset="0" stop-color="#006fff"/><stop offset="0.5" stop-color="#0053eb"/><stop offset="1" stop-color="#002fc2"/></linearGradient><text x="0" y="4.5" font-size="111" fill="#b9ceff" textLength="425" lengthAdjust="spacingAndGlyphs" stroke="#b9ceff" stroke-width="2" opacity=".91">SKIN DE CS2</text><text x="0" y="-1.5" font-size="111" fill="#e9f7ff" textLength="425" lengthAdjust="spacingAndGlyphs" stroke="#e9f7ff" stroke-width="2" opacity=".83">SKIN DE CS2</text><text x="0" y="0" font-size="111" fill="url(#type1)" textLength="425" lengthAdjust="spacingAndGlyphs" stroke="url(#type1)" stroke-width="1.65">SKIN DE CS2</text></g>
  <path fill="#00baff" d="M-2 238q225-18 428-6l-85 1 76 5q-276-6-420 7l60-8z"/>
  <path stroke="#33cbff" stroke-width="1.5" d="M26 247q172-13 307-6M117 230l235-4"/>
- <g class="ad-cta" transform="translate(1 259)">
+ <g class="showcase-action" transform="translate(1 259)">
  <linearGradient id="button1" x1="0" y1="0" x2="1" y2=".67"><stop offset="0" stop-color="#3127be"/><stop offset="1" stop-color="#0765e9"/></linearGradient>
  <linearGradient id="glass1" x2="0" y2="1"><stop offset="0" stop-color="#ffffff42"/><stop offset="1" stop-color="#ffffff06"/></linearGradient>
  <ellipse cx="167" cy="53" rx="263.86" ry="47" fill="url(#flash1)" opacity="0.42"/>
@@ -1504,7 +1641,7 @@ html:has(#pg-dep dialog[open]){overflow:hidden}
  <text x="401" y="86" font-size="38" fill="#faf5ff" textLength="106" lengthAdjust="spacingAndGlyphs" >ATÉ</text>
  <radialGradient id="lime11"><stop stop-color="#a8ff0a"/><stop offset=".42" stop-color="#a8ff0a" stop-opacity=".48"/><stop offset="1" stop-color="#a8ff0a" stop-opacity="0"/></radialGradient><ellipse cx="260" cy="180" rx="378" ry="137" fill="url(#lime11)" opacity="0.14"/>
  <g aria-hidden="true" transform="translate(-3 230)"><linearGradient id="type2" x2="0" y2="1"><stop offset="0" stop-color="#f6ff87"/><stop offset="0.5" stop-color="#c6ff0a"/><stop offset="1" stop-color="#acff13"/></linearGradient><text x="0" y="4.5" font-size="148" fill="#435911" textLength="526" lengthAdjust="spacingAndGlyphs" stroke="#435911" stroke-width="2" opacity=".91">30% OFF</text><text x="0" y="-1.5" font-size="148" fill="#f6ffd3" textLength="526" lengthAdjust="spacingAndGlyphs" stroke="#f6ffd3" stroke-width="2" opacity=".83">30% OFF</text><text x="0" y="0" font-size="148" fill="url(#type2)" textLength="526" lengthAdjust="spacingAndGlyphs" stroke="url(#type2)" stroke-width="1.65">30% OFF</text></g>
- <g class="ad-cta" transform="translate(0 257)">
+ <g class="showcase-action" transform="translate(0 257)">
  <linearGradient id="button2" x1="0" y1="0" x2="1" y2=".67"><stop offset="0" stop-color="#8500c6"/><stop offset="1" stop-color="#fa007a"/></linearGradient>
  <linearGradient id="glass2" x2="0" y2="1"><stop offset="0" stop-color="#ffffff42"/><stop offset="1" stop-color="#ffffff06"/></linearGradient>
  <ellipse cx="145.5" cy="53" rx="229.89000000000001" ry="47" fill="url(#flash2)" opacity="0.42"/>
@@ -1545,7 +1682,7 @@ html:has(#pg-dep dialog[open]){overflow:hidden}
  <linearGradient id="mintBand" x2="0" y2="1"><stop offset="0" stop-color="#8affd3"/><stop offset="0.5" stop-color="#2dffae"/><stop offset="1" stop-color="#00e486"/></linearGradient>
  <rect x="-6" y="149" width="520" height="82" rx="6" fill="url(#mintBand)" stroke="#9bffdb" stroke-width="2"/>
  <text x="8" y="215" font-size="74" fill="#00172a" textLength="490" lengthAdjust="spacingAndGlyphs" >RECEBA NA STEAM</text>
- <g class="ad-cta" transform="translate(2 254)">
+ <g class="showcase-action" transform="translate(2 254)">
  <linearGradient id="button3" x1="0" y1="0" x2="1" y2=".67"><stop offset="0" stop-color="#025d47"/><stop offset="1" stop-color="#008249"/></linearGradient>
  <linearGradient id="glass3" x2="0" y2="1"><stop offset="0" stop-color="#ffffff42"/><stop offset="1" stop-color="#ffffff06"/></linearGradient>
  <ellipse cx="179" cy="53" rx="282.82" ry="47" fill="url(#flash3)" opacity="0.42"/>
@@ -1705,10 +1842,10 @@ html:has(#pg-dep dialog[open]){overflow:hidden}
   <div class="wrap voices-layout">
    <div class="voices-intro">
     <a class="back" href="#topo"><svg aria-hidden="true"><use href="#i-l"/></svg> Voltar para a loja</a>
-    <h1 id="rv-heading">Quem compra<br> na ICED,<br> recomenda.</h1>
-    <p>Veja o que os clientes contam sobre as compras, vendas e trocas de skins com a ICED.</p>
-    <div class="rate"><i></i>25 depoimentos do nosso Discord</div>
-    <div class="dbtn"><a class="cbtn" href="#catalogo" data-go="todos">Ver skins</a><a class="cbtn d" href="https://discord.com/invite/mQpySVnsKJ" target="_blank" rel="noopener"><img src="data:image/png;base64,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" alt="" width="24" height="24">Ver mais no Discord</a></div>
+    <h1 id="rv-heading">Quem compra<br> <span>na ICED<svg class="ice-rays" viewBox="0 0 44 44" aria-hidden="true"><path d="M4 22Q6 2 10 2q6-1 4 5L7 23q-2 3-3-1M14 27Q30 5 34 11q3 3-1 6L16 29q-5 2-2-2M20 35q20-7 21-2 2 5-5 5l-16-1q-4 0 0-2"/></svg></span><br> <span class="endorse">recomenda.<svg viewBox="0 0 420 20" preserveAspectRatio="none" aria-hidden="true"><path d="M2 16C76 1 285 -6 408 8Q429 13 403 12C269 4 87 12 9 19Q-4 20 2 16Z"/><path opacity=".6" d="M75 17Q211 3 380 13Q234 8 75 17Z"/></svg></span></h1>
+    <p>Veja o que a galera conta depois de comprar, vender ou trocar skins com a gente.</p>
+    <button type="button" class="voice-proof" aria-haspopup="dialog" aria-label="Ver os 25 depoimentos do Discord"><span class="voice-faces" aria-hidden="true"><span style="--a:#3a609f">E</span><span style="--a:#5459bc">J</span><span style="--a:#325eb2">D</span><span>+22</span></span>25 depoimentos no Discord<svg aria-hidden="true"><use href="#i-r"/></svg></button>
+    <div class="dbtn"><a class="cbtn" href="#catalogo" data-go="todos">Ver catálogo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="cbtn d" href="https://discord.com/invite/mQpySVnsKJ" target="_blank" rel="noopener"><img src="data:image/png;base64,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" alt="" width="24" height="24">Abrir Discord</a></div>
    </div>
    <div class="voices-area">
     <div id="voices-reel"><div class="voices" aria-label="Depoimentos, fileira 1"><div class="voices-track" style="--speed:132s"><div class="voices-set"><article class="msg" data-day="2026-12-19" style="--a:#3a609f"><div><div class="who"><div class="av" aria-hidden="true">E</div><div><b>exodus</b><small>19/12/2026</small></div><span class="ok">✓ Cliente</span></div><p>+ref pessoa de total confiança</p><span class="rv-heart" aria-label="1 reação"><svg aria-hidden="true"><use href="#i-heart"/></svg>1</span></div></article><article class="msg" data-day="2026-12-16" style="--a:#325eb2"><div><div class="who"><div class="av" aria-hidden="true">D</div><div><b>! Dk ツ</b><small>16/12/2026</small></div><span class="ok">✓ Cliente</span></div><p>Melhor loja não tem como os cara é foda de mais, <mark>@Iced Skins</mark> sempre dando uma moral imensa tmj 10/10</p><span class="rv-heart" aria-label="1 reação"><svg aria-hidden="true"><use href="#i-heart"/></svg>1</span></div></article><article class="msg" data-day="2026-12-10" style="--a:#176a76"><div><div class="who"><div class="av" aria-hidden="true">N</div><div><b>Nyang</b><small>10/12/2026</small></div><span class="ok">✓ Cliente</span></div><p>+rep &lt;3</p><span class="rv-heart" aria-label="1 reação"><svg aria-hidden="true"><use href="#i-heart"/></svg>1</span></div></article><article class="msg" data-day="2026-12-08" style="--a:#277d65"><div><div class="who"><div class="av" aria-hidden="true">N</div><div><b>NINO | NGT</b><small>08/12/2026</small></div><span class="ok">✓ Cliente</span></div><p>varias compras com o mano iced, humildade e honestidade smp !!</p><span class="rv-heart" aria-label="1 reação"><svg aria-hidden="true"><use href="#i-heart"/></svg>1</span></div></article><article class="msg" data-day="2026-12-06" style="--a:#7950bf"><div><div class="who"><div class="av" aria-hidden="true">L</div><div><b>Lipe</b><small>06/12/2026</small></div><span class="ok">✓ Cliente</span></div><p>Ótima loja, primeira venda e nenhum arrependimento! 10/10</p><span class="rv-heart" aria-label="1 reação"><svg aria-hidden="true"><use href="#i-heart"/></svg>1</span></div></article><article class="msg" data-day="2026-11-27" style="--a:#3a609f"><div><div class="who"><div class="av" aria-hidden="true">C</div><div><b>Caramelo</b><small>27/11/2026</small></div><span class="ok">✓ Cliente</span></div><p>Melhor loja de Skins!</p><span class="rv-heart" aria-label="1 reação"><svg aria-hidden="true"><use href="#i-heart"/></svg>1</span></div></article><article class="msg" data-day="2026-11-22" style="--a:#3a609f"><div><div class="who"><div class="av" aria-hidden="true">P</div><div><b>Plaxiumis</b><small>22/11/2026</small></div><span class="ok">✓ Cliente</span></div><p>Chegou tudo perfeito entrega menos de 10 segundos já apareceu notificação!</p><span class="rv-heart" aria-label="2 reações"><svg aria-hidden="true"><use href="#i-heart"/></svg>2</span></div></article><article class="msg" data-day="2026-11-13" style="--a:#5459bc"><div><div class="who"><div class="av" aria-hidden="true">L</div><div><b>Luc4s</b><small>13/11/2026</small></div><span class="ok">✓ Cliente</span></div><p>+rep, Melhor loja de Cs2! Venda feita com sucesso.</p><span class="rv-heart" aria-label="1 reação"><svg aria-hidden="true"><use href="#i-heart"/></svg>1</span></div></article><article class="msg" data-day="2026-11-06" style="--a:#325eb2"><div><div class="who"><div class="av" aria-hidden="true">S</div><div><b>saulox</b><small>06/11/2026</small></div><span class="ok">✓ Cliente</span></div><p>+rep, melhor loja de cs2, super confiável</p><span class="rv-heart" aria-label="1 reação"><svg aria-hidden="true"><use href="#i-heart"/></svg>1</span></div></article><article class="msg" data-day="2026-10-31" style="--a:#277d65"><div><div class="who"><div class="av" aria-hidden="true">Z</div><div><b>zaks</b><small>31/10/2026</small></div><span class="ok">✓ Cliente</span></div><p>+REP confiável e atencioso pix caiu certinho</p><span class="rv-heart" aria-label="1 reação"><svg aria-hidden="true"><use href="#i-heart"/></svg>1</span></div></article><article class="msg" data-day="2026-10-27" style="--a:#3a609f"><div><div class="who"><div class="av" aria-hidden="true">C</div><div><b>Caramelo</b><small>27/10/2026</small></div><span class="ok">✓ Cliente</span></div><p>O mais brabo! 🔥</p><span class="rv-heart" aria-label="1 reação"><svg aria-hidden="true"><use href="#i-heart"/></svg>1</span></div></article></div></div></div>
@@ -1853,6 +1990,7 @@ const renderCard=(it,ix,catalog,cartItem=false)=>{const critical=ix<(catalog?5:4
   return `<article class="card" style="--c:${esc(rc)}">${off?`<span class="off">-${off}%</span>`:`<span class="off"><i style="background:${esc(rc)}"></i>${esc(it.r||LBL[it.c]||'')}</span>`}<button class="fav" type="button" data-fav="${esc(it.n)}" aria-pressed="${isFav(it.n)}" aria-label="Favoritar ${esc(it.n)}"><svg><use href="#i-heart"/></svg></button><div class="img"><img src="${esc(thumb(it.im,cartItem&&CART.length===1))}" data-o="${esc(full(it.im))}" alt="${esc(it.n)}" loading="${critical?'eager':'lazy'}"${critical?' fetchpriority="high"':''} decoding="async" onload="this.classList.add('ld')"></div><div class="inf"><small title="${esc(a)}">${esc(a)}</small><h3 title="${esc(b)}">${esc(b)}</h3>${cartItem?quantityControls(it):`<div class="pr"><span>${pr?`<b>${brl(pr)}</b>${old?`<s>${brl(old)}</s>`:''}`:'<b class="q">Consultar preço</b>'}</span><button type="button" class="add${inCart(it.n)?' in':''}" data-add="${esc(it.n)}" ${catalog===true?'aria-pressed="'+inCart(it.n)+'"':'aria-label="Adicionar ou remover do carrinho"'}><svg class="adc"><use href="#i-cart"/></svg><svg class="adk" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></button></div>`}</div></article>`};
 document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG'||!i.dataset.o)return;
   if(i.src!==i.dataset.o){i.src=i.dataset.o;return}
+  if(i.closest('.order-thumb')){i.remove();return}
   if(i.closest('#cgrid,#topo .rail,#pg-cart .cc,#pg-perfil .saved-skins')){
     const wrapper=i.parentNode;
     wrapper.classList.add('missingArt');
@@ -2331,7 +2469,64 @@ function buildMsg(ch){
   const body=L.join('\n');return wa?body:'```\n'+body+'\n```';
 }
 const waUrl=m=>'https://api.whatsapp.com/send/?phone='+STORE.whatsapp+(m?'&text='+encodeURIComponent(m):'')+'&type=phone_number&app_absent=0',dcUrl=()=>'https://discord.com/invite/mQpySVnsKJ';
-function syncPreview(){const pv=$('cpv');if(pv)pv.value=buildMsg(cchan)}
+const checkoutIcon=body=>`<svg viewBox="0 0 24 24" aria-hidden="true">${body}</svg>`;
+const checkoutCopy=checkoutIcon('<rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/>');
+function checkoutItem(item){
+  const [type,title]=nm(item),color=/^#[a-f\d]{6}$/i.test(item.rc)?item.rc:'#549fff';
+  const art=item.im?`<img src="${esc(thumb(item.im))}" data-o="${esc(full(item.im))}" alt="">`:'';
+  return `<li style="--rarity:${color}"><span class="order-thumb">${art}<svg aria-hidden="true"><use href="#i-cart"/></svg></span>
+    <div><small>${esc(type)}</small><strong>${esc(title)}</strong>${item.r?`<span class="order-rarity">${esc(item.r)}</span>`:''}</div><b aria-label="Quantidade: ${Number(item.q)}">${Number(item.q)}×</b></li>`;
+}
+function checkoutContent(total){
+  const wa=cchan==='wa',discord='<img alt="" src="data:image/png;base64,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">';
+  const channel=(key,label,logo)=>`<button type="button" data-a="ch" data-c="${key}" aria-pressed="${cchan===key}"><span class="channel-logo" aria-hidden="true">${logo}</span>${label}<i aria-hidden="true">${checkoutIcon('<path d="m5 12 4 4 10-10"/>')}</i></button>`;
+  const main=`<h2 id="channel-title">${checkoutIcon('<path d="M21 11.5A9 9 0 0 1 8 20l-5 1 1.2-5A9 9 0 1 1 21 11.5Z"/><path d="M8 10h8M8 14h5"/>')} Canal de atendimento</h2>
+    <div class="channel-options" role="group" aria-labelledby="channel-title">${channel('wa','WhatsApp',WAP)}${channel('dc','Discord',discord)}</div>
+    <label class="contact-field"><span>Seu nome <small>(opcional)</small></span>
+      <span class="name-box"><svg aria-hidden="true"><use href="#i-user"/></svg><input id="cnm" type="text" maxlength="60" autocomplete="name" placeholder="Nome ou apelido" value="${esc(CF.nome)}"></span>
+    </label>
+    <label class="contact-field"><span>Observações <small>(opcional)</small><small id="note-count" aria-hidden="true"></small></span>
+      <textarea id="cob" rows="2" maxlength="300" placeholder="Ex.: prefiro negociar à noite.">${esc(CF.obs)}</textarea>
+    </label>
+    <details class="order-message">
+      <summary>${checkoutIcon('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>')} Prévia da mensagem<svg aria-hidden="true"><use href="#i-r"/></svg></summary>
+      <div class="message-body"><div id="cpv" tabindex="0" aria-label="Mensagem do pedido"></div>
+        <button type="button" data-a="preview-copy">${checkoutCopy} Copiar mensagem</button>
+      </div>
+    </details>`;
+  const side=`<h2>${checkoutIcon('<path d="M5 3h14v18l-3.5-2-3.5 2-3.5-2L5 21zM9 8h6M9 12h4"/>')} Resumo do pedido</h2>
+    <ul class="checkout-items" aria-label="Skins do pedido">${CART.map(checkoutItem).join('')}</ul>
+    <div class="checkout-count">Total de itens<strong>${total}</strong></div>
+    <div class="checkout-hint">${checkoutIcon('<circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/>')}<span>${wa?'O WhatsApp vai abrir com seu pedido pronto. Envie a mensagem para receber a cotação.':'Copie o pedido e cole na conversa com a equipe da ICED no Discord para receber a cotação.'}</span></div>
+    ${wa?`<button type="button" class="cbtn" data-a="sendwa">${WAP} Continuar no WhatsApp</button>`:`<button type="button" class="cbtn" data-a="copy">${checkoutCopy} Copiar pedido para o Discord</button>
+    <a class="open-server" href="${esc(dcUrl())}" target="_blank" rel="noopener">${discord} Abrir Discord ${checkoutIcon('<path d="M6 18 18 6M7 6h11v11"/>')}</a>`}`;
+  return {main,side};
+}
+function syncPreview(){
+  const pv=$('cpv');if(!pv)return;
+  $('note-count').textContent=CF.obs.length+'/300';
+  const message=buildMsg(cchan),lines=message.split('\n');
+  if(cchan==='dc'){lines.shift();lines.pop()}
+  pv.replaceChildren(...lines.map((line,i)=>{
+    if(line==='--------------------')return document.createElement('hr');
+    const row=document.createElement(i===0?'strong':'div');
+    row.textContent=line.replace(/^\*(PEDIDO ICED SKINS|Itens:)\*/,'$1');
+    return row;
+  }));
+}
+async function copyOrderText(text){
+  try{await navigator.clipboard.writeText(text);return true}catch{
+    const t=document.createElement('textarea');
+    t.value=text;t.style.cssText='position:fixed;left:0;top:0;opacity:0';t.readOnly=true;
+    document.body.append(t);
+    try{t.select();if(document.execCommand('copy'))return true}catch{}finally{t.remove()}
+    const preview=document.querySelector('.order-message');
+    if(preview){preview.open=true;$('cpv').textContent=text;$('cpv').focus();window.getSelection()?.selectAllChildren($('cpv'))}
+    cToast('Não foi possível copiar. Selecione e copie a mensagem manualmente.');
+    return false;
+  }
+}
+
 function renderCartPage(){
   const el=$('pg-cart');if(!el)return;
   if(!CART.length&&cstep!=='done')cstep='cart';
@@ -2352,12 +2547,12 @@ function renderCartPage(){
       <button type="button" class="cbtn" data-a="next">Continuar para finalização <svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button>
       <button type="button" class="lk" data-a="shop">Continuar comprando</button>`;
   }else{
-    main=`<div class="chd"><h2>Finalizar pedido</h2><button type="button" class="lk" style="margin:0" data-a="back">\u2039 Voltar ao carrinho</button></div><p class="hp">Escolha o canal de atendimento e confira a mensagem antes de enviar.</p><label class="ff">Seu nome (opcional)<input id="cnm" type="text" maxlength="60" autocomplete="name" placeholder="Como podemos te chamar?" value="${esc(CF.nome)}"></label><label class="ff">Observa\u00e7\u00f5es (opcional)<textarea id="cob" rows="2" maxlength="300" placeholder="Ex.: prefiro negociar hoje \u00e0 noite">${esc(CF.obs)}</textarea></label><div class="sg" role="tablist"><button type="button" role="tab" data-a="ch" data-c="wa" aria-selected="${cchan==='wa'}">WhatsApp</button><button type="button" role="tab" data-a="ch" data-c="dc" aria-selected="${cchan==='dc'}">Discord</button></div><textarea class="pvt" id="cpv" readonly rows="10" aria-label="Texto do pedido"></textarea><p class="hp" style="margin:10px 0 0">Revise o texto antes de enviar.</p>`;
-    side=`<h3>Resumo do pedido</h3><ul class="sl">${CART.map(x=>`<li><b>${x.q}x</b><span>${esc(x.n)}</span></li>`).join('')}</ul>${cchan==='wa'?'<button type="button" class="cbtn w" data-a="sendwa">Enviar no WhatsApp</button>':`<button type="button" class="cbtn" data-a="copy">Copiar pedido para o Discord</button><a class="gb" href="${esc(dcUrl())}" target="_blank" rel="noopener">Abrir o Discord</a>`}`;
+    ({main,side}=checkoutContent(n));
   }
   const editing=cstep==='cart'&&CART.length>0;
-  const heading=editing?`<div class="cart-heading"><h1>Meu <span>carrinho</span></h1><button type="button" data-a="clear">${trashIcon}Limpar carrinho</button></div>`:'';
-  el.innerHTML=`<div class="wrap" data-size="${editing?Math.min(4,CART.length):0}">${stp}${heading}<div class="cgx${side?'':' one'}"><section>${main}</section>${side?`<aside class="csm">${side}</aside>`:''}</div></div>`;
+  const checkout=cstep==="send";
+  const heading=checkout?`<div class="cart-heading"><h1>Finalizar <span>pedido</span></h1><button type="button" data-a="back" aria-label="Voltar ao carrinho"><svg aria-hidden="true"><use href="#i-l"/></svg>Voltar<span>ao carrinho</span></button></div>`:editing?`<div class="cart-heading"><h1>Meu <span>carrinho</span></h1><button type="button" data-a="clear">${trashIcon}Limpar carrinho</button></div>`:'';
+  el.innerHTML=`<div class="wrap${checkout?' checkout':''}" data-size="${editing?Math.min(4,CART.length):0}">${stp}${heading}<div class="cgx${side?'':' one'}"><section>${main}</section>${side?`<aside class="csm">${side}</aside>`:''}</div></div>`;
   syncPreview();
 }
 function cartChanged(){
@@ -2370,8 +2565,10 @@ function cartChanged(){
 function addCart(n){const it=CARDS.get(n);if(!it||inCart(n))return;CART.push({n:it.n,im:it.im,r:it.r||'',c:it.c,rc:it.rc||'',q:1});cartChanged();cToast('Adicionado ao carrinho')}
 function openCart(){cstep='cart';if(location.hash==='#carrinho')renderCartPage();else location.hash='#carrinho'}
 const toStep=t=>{cstep=t;renderCartPage();scrollTo(0,0)};
-async function copyMsg(txt){const m=txt||buildMsg(cchan);try{await navigator.clipboard.writeText(m)}catch(e){const t=document.createElement('textarea');t.value=m;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}cToast('Pedido copiado! Cole no Discord.')}
-function sendWa(){const m=buildMsg('wa');if(encodeURIComponent(m).length>5500){navigator.clipboard&&navigator.clipboard.writeText(m).catch(()=>{});window.open(waUrl(''),'_blank','noopener');cToast('Pedido grande: copiei o texto, cole no WhatsApp.')}else window.open(waUrl(m),'_blank','noopener')}
+async function copyMsg(txt){
+  if(!await copyOrderText(txt||buildMsg('dc')))return false;
+  cToast('Pedido copiado! Cole no Discord.');return true;
+}
 $('pg-cart').addEventListener('click',async e=>{
   const b=e.target.closest('[data-a]');if(!b)return;
   const a=b.dataset.a,x=CART.find(c=>c.n===b.dataset.n);
@@ -2383,9 +2580,31 @@ $('pg-cart').addEventListener('click',async e=>{
   else if(a==='clear'){CART=[];ORD='';cartChanged()}
   else if(a==='next')toStep('send');
   else if(a==='back')toStep('cart');
-  else if(a==='ch'){cchan=b.dataset.c;renderCartPage()}
-  else if(a==='sendwa'){sendWa();finishOrder()}
-  else if(a==='copy'){await copyMsg();finishOrder()}
+  else if(a==='ch'){
+    if(cchan===b.dataset.c)return;
+    const expanded=document.querySelector('.order-message').open;
+    cchan=b.dataset.c;renderCartPage();
+    document.querySelector('.order-message').open=expanded;
+    document.querySelector('.channel-options [aria-pressed=true]').focus({preventScroll:true});
+  }
+  else if(a==='preview-copy'){if(await copyOrderText(buildMsg(cchan)))cToast('Mensagem copiada!')}
+  else if(a==='sendwa'){
+    const msg=buildMsg('wa'),long=encodeURIComponent(msg).length>5500;
+    if(long){
+      b.disabled=true;
+      const copied=await copyOrderText(msg);
+      b.disabled=false;
+      if(!copied||!b.isConnected)return;
+      cToast('Pedido copiado. Cole a mensagem no WhatsApp.');
+    }
+    window.open(waUrl(long?'':msg),'_blank','noopener');finishOrder();
+  }
+  else if(a==='copy'){
+    b.disabled=true;
+    const copied=await copyMsg();
+    b.disabled=false;
+    if(copied&&b.isConnected)finishOrder();
+  }
   else if(a==='copy2')copyMsg(LAST.dc);
   else if(a==='newo'){CART=[];LAST={wa:'',dc:''};ORD='';CF={nome:'',obs:''};cstep='cart';cartChanged();renderCartPage();scrollTo(0,0)}
 });
@@ -2550,7 +2769,7 @@ const home=document.getElementById('topo'),pages={'#catalogo':document.getElemen
    target.scrollTop=0;
  }
  find.oninput=order.onchange=display;
- $('voices-all').onclick=()=>{find.value='';order.value='desc';display();list.showModal()};
+ root.querySelector('.voice-proof').onclick=$('voices-all').onclick=()=>{find.value='';order.value='desc';display();list.showModal()};
  list.onclose=()=>target.replaceChildren();
  root.addEventListener('click',e=>{
    const button=e.target.closest('.rv-shot');if(!button)return;
